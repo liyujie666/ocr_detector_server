@@ -1,0 +1,52 @@
+{
+	"kind" : "toolchains",
+	"toolchains" : 
+	[
+		{
+			"compiler" : 
+			{
+				"id" : "GNU",
+				"implicit" : 
+				{
+					"includeDirectories" : 
+					[
+						"/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu",
+						"/home/liyujie/lubancat/toolchain/aarch64-linux-gnu-11.4.0-64/aarch64-linux-gnu/include/c++/11.4.0",
+						"/home/liyujie/lubancat/toolchain/aarch64-linux-gnu-11.4.0-64/aarch64-linux-gnu/include/c++/11.4.0/aarch64-linux-gnu",
+						"/home/liyujie/lubancat/toolchain/aarch64-linux-gnu-11.4.0-64/aarch64-linux-gnu/include/c++/11.4.0/backward",
+						"/home/liyujie/lubancat/toolchain/aarch64-linux-gnu-11.4.0-64/lib/gcc/aarch64-linux-gnu/11.4.0/include",
+						"/home/liyujie/lubancat/toolchain/aarch64-linux-gnu-11.4.0-64/lib/gcc/aarch64-linux-gnu/11.4.0/include-fixed",
+						"/home/liyujie/lubancat/toolchain/aarch64-linux-gnu-11.4.0-64/aarch64-linux-gnu/include",
+						"/home/liyujie/lubancat/sysroot/usr/include"
+					],
+					"linkDirectories" : [],
+					"linkFrameworkDirectories" : [],
+					"linkLibraries" : []
+				},
+				"path" : "/home/liyujie/lubancat/toolchain/aarch64-linux-gnu-11.4.0-64/bin/aarch64-linux-gnu-g++",
+				"version" : "11.4.0"
+			},
+			"language" : "CXX",
+			"sourceFileExtensions" : 
+			[
+				"C",
+				"M",
+				"c++",
+				"cc",
+				"cpp",
+				"cxx",
+				"m",
+				"mm",
+				"mpp",
+				"CPP",
+				"ixx",
+				"cppm"
+			]
+		}
+	],
+	"version" : 
+	{
+		"major" : 1,
+		"minor" : 0
+	}
+}

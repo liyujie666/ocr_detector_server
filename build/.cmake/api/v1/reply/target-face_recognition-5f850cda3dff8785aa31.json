@@ -1,0 +1,509 @@
+{
+	"artifacts" : 
+	[
+		{
+			"path" : "face_recognition"
+		}
+	],
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_executable",
+			"install",
+			"add_link_options",
+			"include",
+			"project",
+			"target_link_options",
+			"target_link_directories",
+			"target_link_libraries",
+			"add_compile_options",
+			"target_include_directories",
+			"target_sources"
+		],
+		"files" : 
+		[
+			"CMakeLists.txt",
+			"/home/liyujie/opencv/toolchain.cmake",
+			"/usr/share/cmake-3.22/Modules/CMakeDetermineSystem.cmake"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 21,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 71,
+				"parent" : 0
+			},
+			{
+				"command" : 4,
+				"file" : 0,
+				"line" : 3,
+				"parent" : 0
+			},
+			{
+				"file" : 2,
+				"parent" : 3
+			},
+			{
+				"command" : 3,
+				"file" : 2,
+				"line" : 124,
+				"parent" : 4
+			},
+			{
+				"file" : 1,
+				"parent" : 5
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 39,
+				"parent" : 6
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 65,
+				"parent" : 0
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 45,
+				"parent" : 0
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 50,
+				"parent" : 0
+			},
+			{
+				"command" : 8,
+				"file" : 1,
+				"line" : 38,
+				"parent" : 6
+			},
+			{
+				"command" : 8,
+				"file" : 0,
+				"line" : 5,
+				"parent" : 0
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 36,
+				"parent" : 0
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 34,
+				"parent" : 0
+			}
+		]
+	},
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : " -march=armv8-a+fp+simd -march=armv8-a+fp+simd"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-I/home/liyujie/lubancat/sysroot/usr/include"
+				},
+				{
+					"backtrace" : 11,
+					"fragment" : "-I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu"
+				},
+				{
+					"backtrace" : 12,
+					"fragment" : "-frtti"
+				},
+				{
+					"backtrace" : 12,
+					"fragment" : "-fexceptions"
+				},
+				{
+					"backtrace" : 12,
+					"fragment" : "-std=c++14"
+				},
+				{
+					"backtrace" : 10,
+					"fragment" : "-fPIC"
+				},
+				{
+					"fragment" : "-std=gnu++14"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 10,
+					"define" : "QT_CORE_LIB"
+				},
+				{
+					"backtrace" : 10,
+					"define" : "QT_NO_DEBUG"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 13,
+					"path" : "/home/liyujie/projects_lubancat/face_recognition/include"
+				},
+				{
+					"backtrace" : 13,
+					"path" : "/home/liyujie/projects_lubancat/face_recognition/common/include"
+				},
+				{
+					"backtrace" : 13,
+					"path" : "/home/liyujie/projects_lubancat/face_recognition/server/include"
+				},
+				{
+					"backtrace" : 13,
+					"path" : "/home/liyujie/projects_lubancat/face_recognition/capture/include"
+				},
+				{
+					"backtrace" : 13,
+					"path" : "/home/liyujie/lubancat/zmq_install/include"
+				},
+				{
+					"backtrace" : 13,
+					"isSystem" : true,
+					"path" : "/home/liyujie/lubancat/opencv_install/include"
+				},
+				{
+					"backtrace" : 10,
+					"isSystem" : true,
+					"path" : "/home/liyujie/lubancat/qt_install/qt-everywhere-src-5.15.17/ext/include"
+				},
+				{
+					"backtrace" : 10,
+					"isSystem" : true,
+					"path" : "/home/liyujie/lubancat/qt_install/qt-everywhere-src-5.15.17/ext/include/QtCore"
+				},
+				{
+					"backtrace" : 10,
+					"isSystem" : true,
+					"path" : "/home/liyujie/lubancat/qt_install/qt-everywhere-src-5.15.17/ext/../host/mkspecs/devices/linux-lubancat-g++"
+				},
+				{
+					"backtrace" : 10,
+					"isSystem" : true,
+					"path" : "/home/liyujie/lubancat/opencv_install/include/opencv"
+				}
+			],
+			"language" : "CXX",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					10
+				],
+				"standard" : "14"
+			},
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10
+			],
+			"sysroot" : 
+			{
+				"path" : "/home/liyujie/lubancat/sysroot"
+			}
+		}
+	],
+	"id" : "face_recognition::@6890427a1f51a3e7e1df",
+	"install" : 
+	{
+		"destinations" : 
+		[
+			{
+				"backtrace" : 2,
+				"path" : "/home/liyujie/projects_lubancat/face_recognition"
+			}
+		],
+		"prefix" : 
+		{
+			"path" : "/usr/local"
+		}
+	},
+	"link" : 
+	{
+		"commandFragments" : 
+		[
+			{
+				"fragment" : "-march=armv8-a+fp+simd -march=armv8-a+fp+simd",
+				"role" : "flags"
+			},
+			{
+				"fragment" : "-static-libstdc++ -static-libgcc    -static-libstdc++ -static-libgcc",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 7,
+				"fragment" : "-L/home/liyujie/lubancat/sysroot/usr/lib/aarch64-linux-gnu",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 7,
+				"fragment" : "-Wl,-rpath-link=/home/liyujie/lubancat/sysroot/usr/lib/aarch64-linux-gnu",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 8,
+				"fragment" : "-Wl,--start-group",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 8,
+				"fragment" : "-Wl,--end-group",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 8,
+				"fragment" : "-fno-gnu-unique",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 8,
+				"fragment" : "-Wl,--no-as-needed",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 8,
+				"fragment" : "-static-libstdc++",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 9,
+				"fragment" : "-L/home/liyujie/lubancat/opencv_install/lib",
+				"role" : "libraryPath"
+			},
+			{
+				"backtrace" : 9,
+				"fragment" : "-L/home/liyujie/lubancat/zmq_install/lib",
+				"role" : "libraryPath"
+			},
+			{
+				"fragment" : "-Wl,-rpath,/home/liyujie/lubancat/opencv_install/lib:/home/liyujie/lubancat/zmq_install/lib:/home/liyujie/lubancat/qt_install/qt-everywhere-src-5.15.17/ext/lib:",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "/home/liyujie/lubancat/qt_install/qt-everywhere-src-5.15.17/ext/lib/libQt5Core.so.5.15.17",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "/home/liyujie/lubancat/opencv_install/lib/libopencv_face.so.3.4.5",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "-lstdc++fs",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "-lzmq",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "-lpthread",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "-ldl",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "-lrt",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "-lv4l2",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "/home/liyujie/lubancat/opencv_install/lib/libopencv_photo.so.3.4.5",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "/home/liyujie/lubancat/opencv_install/lib/libopencv_video.so.3.4.5",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "/home/liyujie/lubancat/opencv_install/lib/libopencv_objdetect.so.3.4.5",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "/home/liyujie/lubancat/opencv_install/lib/libopencv_calib3d.so.3.4.5",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "/home/liyujie/lubancat/opencv_install/lib/libopencv_features2d.so.3.4.5",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "/home/liyujie/lubancat/opencv_install/lib/libopencv_highgui.so.3.4.5",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "/home/liyujie/lubancat/opencv_install/lib/libopencv_videoio.so.3.4.5",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "/home/liyujie/lubancat/opencv_install/lib/libopencv_imgcodecs.so.3.4.5",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "/home/liyujie/lubancat/opencv_install/lib/libopencv_imgproc.so.3.4.5",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "/home/liyujie/lubancat/opencv_install/lib/libopencv_flann.so.3.4.5",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "/home/liyujie/lubancat/opencv_install/lib/libopencv_core.so.3.4.5",
+				"role" : "libraries"
+			}
+		],
+		"language" : "CXX",
+		"sysroot" : 
+		{
+			"path" : "/home/liyujie/lubancat/sysroot"
+		}
+	},
+	"name" : "face_recognition",
+	"nameOnDisk" : "face_recognition",
+	"paths" : 
+	{
+		"build" : ".",
+		"source" : "."
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
+			"path" : "capture/src/camera_capture.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
+			"path" : "capture/src/file_capture.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
+			"path" : "capture/src/v4l2_capture.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
+			"path" : "common/src/face_def.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
+			"path" : "common/src/fps_utils.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
+			"path" : "common/src/logger.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
+			"path" : "common/src/zmq_helper.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
+			"path" : "main.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
+			"path" : "server/src/capture_controller.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
+			"path" : "server/src/face_detector.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
+			"path" : "server/src/server_controller.cpp",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"type" : "EXECUTABLE"
+}
