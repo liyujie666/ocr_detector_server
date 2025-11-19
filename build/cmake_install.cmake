@@ -62,7 +62,7 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
      NOT IS_SYMLINK "$ENV{DESTDIR}/home/liyujie/projects_lubancat/face_recognition/face_recognition")
     file(RPATH_CHANGE
          FILE "$ENV{DESTDIR}/home/liyujie/projects_lubancat/face_recognition/face_recognition"
-         OLD_RPATH "/home/liyujie/lubancat/opencv_install/lib:/home/liyujie/lubancat/zmq_install/lib:/home/liyujie/lubancat/qt_install/qt-everywhere-src-5.15.17/ext/lib:"
+         OLD_RPATH "/home/liyujie/lubancat/opencv_install/lib:/home/liyujie/lubancat/zmq_install/lib:/home/liyujie/lubancat/ffmpeg/lib:/home/liyujie/lubancat/qt_install/qt-everywhere-src-5.15.17/ext/lib:"
          NEW_RPATH "")
     if(CMAKE_INSTALL_DO_STRIP)
       execute_process(COMMAND "/home/liyujie/lubancat/toolchain/aarch64-linux-gnu-11.4.0-64/bin/aarch64-linux-gnu-strip" "$ENV{DESTDIR}/home/liyujie/projects_lubancat/face_recognition/face_recognition")

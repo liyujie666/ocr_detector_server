@@ -1,0 +1,236 @@
+#include "ffmpeg_codec.h"
+#include "logger.h"
+#include <cstring>
+
+FFmpegCodec::FFmpegCodec(){
+    av_log_set_level(AV_LOG_ERROR);
+    av_register_all();
+    avcodec_register_all();
+}
+FFmpegCodec::~FFmpegCodec(){
+    releaseEncoder();
+    releaseDecoder();
+}
+
+bool FFmpegCodec::initEncoder(const CodecParams& codecParams){
+    
+    if(m_is_enc_inited){
+        LOG_ERROR("编码器已初始化");
+        return false;
+    }
+    // 查找编码器
+    m_codec_params = codecParams;
+    switch (m_codec_params.codec_type)
+    {
+    case CodecType::H264: m_encoder = avcodec_find_encoder(AV_CODEC_ID_H264);break;
+    case CodecType::H265: m_encoder = avcodec_find_encoder(AV_CODEC_ID_HEVC);break;
+    default:
+        LOG_ERROR("不支持此类型编码");
+        break;
+    }   
+
+    if (!m_encoder) {
+        LOG_ERROR("找不到编码器（%s）", m_codec_params.codec_type == CodecType::H264 ? "H264" : "H265");
+        return false;
+    }
+
+    // 分配编码器上下文
+    m_encode_ctx = avcodec_alloc_context3(m_encoder);
+    if(!m_encode_ctx){
+        LOG_ERROR("Encoder context alloc failed");
+        return false;
+    }
+
+    // 设置编码器参数
+    m_encode_ctx->width = m_codec_params.width;
+    m_encode_ctx->height = m_codec_params.height;
+    m_encode_ctx->pix_fmt = AV_PIX_FMT_NV12;
+    m_encode_ctx->bit_rate = m_codec_params.bitrate * 1000;
+    m_encode_ctx->framerate = {m_codec_params.fps,1};
+    m_encode_ctx->time_base = {1,m_codec_params.fps};
+    m_encode_ctx->max_b_frames = 0;
+
+    // 设置编码选项
+    av_opt_set(m_encode_ctx->priv_data, "preset", "fast", 0); // fast/medium/slow
+    av_opt_set(m_encode_ctx->priv_data, "tune", "zerolatency", 0); 
+    if (m_codec_params.codec_type == CodecType::H264) {
+        av_opt_set(m_encode_ctx->priv_data, "profile", "baseline", 0); 
+    } else {
+        av_opt_set(m_encode_ctx->priv_data, "profile", "main", 0); 
+    }
+
+    // 硬件加速
+    if(!initHWAccel()){
+        LOG_WARN("硬件加速失败，使用软件编码");
+        m_codec_params.hw_enable = false;
+    }
+
+    // 打开编码器
+    int ret = avcodec_open2(m_encode_ctx,m_encoder,nullptr);
+    if(!checkRet(ret,"编码器打开失败")){
+        avcodec_free_context(&m_encode_ctx);
+        return false;
+    }
+
+    // 创建编码器输入帧
+    m_enc_frame = av_frame_alloc();
+    m_enc_frame->width = m_encode_ctx->width;
+    m_enc_frame->height = m_encode_ctx->height;
+    m_enc_frame->format = m_encode_ctx->pix_fmt;
+    ret = av_frame_get_buffer(m_enc_frame, 0);
+    if (!checkRet(ret, "分配编码帧缓冲区失败")) {
+        av_frame_free(&m_enc_frame);
+        avcodec_free_context(&m_encode_ctx);
+        return false;
+    }
+
+    m_is_enc_inited = true;
+    LOG_INFO("FFmpeg编码器初始化成功：%s | %dx%d | %dFPS | %dkbps",
+             m_codec_params.codec_type == CodecType::H264 ? "H264" : "H265",
+             m_codec_params.width, m_codec_params.height, m_codec_params.fps, m_codec_params.bitrate);
+    return true;
+
+}
+
+bool FFmpegCodec::initDecoder(CodecType codecType){
+    std::lock_guard<std::mutex> locker(m_decode_mutex);
+    
+    if(m_is_dec_inited){
+        LOG_ERROR("编码器已初始化");
+        return false;
+    }
+    // 查找解码器
+    switch (codecType)
+    {
+        case CodecType::H264: m_decoder = avcodec_find_decoder(AV_CODEC_ID_H264);break;
+        case CodecType::H265: m_decoder = avcodec_find_decoder(AV_CODEC_ID_HEVC);break;
+        default:
+            LOG_ERROR("不支持此类型解码");
+            break;
+    }   
+
+    if (!m_decoder) {
+        LOG_ERROR("找不到解码器（%s）", codecType == CodecType::H264 ? "H264" : "H265");
+        return false;
+    }
+
+    // 分配解码器上下文
+    m_decode_ctx = avcodec_alloc_context3(m_decoder);
+    if(!m_decode_ctx){
+        LOG_ERROR("Decoder context alloc failed");
+        return false;
+    }
+
+    // 打开编码器
+    int ret = avcodec_open2(m_decode_ctx,m_decoder,nullptr);
+    if(!checkRet(ret,"解码器打开失败")){
+        avcodec_free_context(&m_decode_ctx);
+        return false;
+    }
+
+    // 创建解码器输出帧
+    m_dec_frame = av_frame_alloc();
+    if (!m_dec_frame) {
+        LOG_ERROR("创建解码帧失败");
+        avcodec_free_context(&m_decode_ctx);
+        return false;
+    }
+
+    m_is_dec_inited = true;
+    LOG_INFO("FFmpeg解码器初始化成功：%s", codecType == CodecType::H264 ? "H264" : "H265");
+    return true;
+}
+
+bool FFmpegCodec::initHWAccel(){
+    if (!m_codec_params.hw_enable) return true;
+
+    const char* hw_device_type = "vaapi";
+    AVBufferRef* hw_device_ctx = nullptr;
+
+    int ret = av_hwdevice_ctx_create(&hw_device_ctx, av_hwdevice_find_type_by_name(hw_device_type),
+                                     nullptr, nullptr, 0);
+    if (!checkRet(ret, "创建硬件设备上下文失败")) {
+        return false;
+    }
+
+    m_encode_ctx->hw_device_ctx = av_buffer_ref(hw_device_ctx);
+    av_buffer_unref(&hw_device_ctx);
+    LOG_INFO("FFmpeg硬件加速初始化成功（设备类型：%s）", hw_device_type);
+    return true;
+}
+
+bool FFmpegCodec::encode(std::vector<uint8_t>& frame_nv12,AVPacket** outPkt){
+    std::lock_guard<std::mutex> locker(m_encode_mutex);
+    if(!m_is_enc_inited || frame_nv12.empty() || !outPkt){
+        LOG_ERROR("编码器未初始化或输入无效");
+        return false;
+    }
+
+    // 查输入帧大小是否匹配
+    int expected_size = m_encode_ctx->width * m_encode_ctx->height * 3 / 2;
+    if (frame_nv12.size() != expected_size) {
+        LOG_ERROR("输入NV12帧大小不匹配（预期：%d，实际：%d）", expected_size, frame_nv12.size());
+        return false;
+    }
+    // 填充编码帧数据（NV12）
+    av_frame_make_writable(m_enc_frame);
+    int y_size = m_encode_ctx->width * m_encode_ctx->height;
+    // Y
+    memcpy(m_enc_frame->data[0],frame_nv12.data(),y_size);
+    // UV
+    memcpy(m_enc_frame->data[1],frame_nv12.data() + y_size,y_size / 2);
+    m_enc_frame->linesize[0] = m_encode_ctx->width;
+    m_enc_frame->linesize[1] = m_encode_ctx->width;
+
+    m_enc_frame->pts = m_enc_frame_idx++;
+    m_enc_frame->pkt_dts = m_enc_frame->pts;
+
+    // 发送帧到编码器
+    int ret = avcodec_send_frame(m_encode_ctx,m_enc_frame);
+    if (!checkRet(ret, "发送帧到编码器失败") && ret != AVERROR(EAGAIN)) {
+        return false;
+    }
+
+    // 接收编码包
+    *outPkt = av_packet_alloc();
+    ret = avcodec_receive_packet(m_encode_ctx,*outPkt);
+    if(ret == AVERROR(EAGAIN)){
+        av_packet_free(outPkt);
+        *outPkt = nullptr;
+        return true;
+    }
+
+    if (!checkRet(ret, "接收编码数据包失败")) {
+        av_packet_free(outPkt);
+        *outPkt = nullptr;
+        return false;
+    }
+
+    LOG_DEBUG("编码成功：帧索引=%d，数据包大小=%d字节", m_enc_frame_idx - 1, (*outPkt)->size);
+    return true;
+}
+bool FFmpegCodec::decode(AVPacket* pkt,std::vector<uint8_t>& frame_nv12){
+
+}
+
+bool FFmpegCodec::flushEncoder(){
+
+}
+void FFmpegCodec::releaseEncoder(){
+
+}
+void FFmpegCodec::releaseDecoder(){
+
+}
+
+CodecParams FFmpegCodec::getCodecParams() const{
+    return m_codec_params;
+}
+
+bool FFmpegCodec::checkRet(int ret, const std::string& err_msg){
+    if(ret > 0) return true;
+    char err_buf[1024] = {0};
+    av_strerror(ret,err_buf,sizeof(err_buf));
+    LOG_ERROR("%s : %s (错误码：%d)",err_msg.c_str(),err_buf,ret);
+    return false; 
+}

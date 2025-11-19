@@ -42,7 +42,7 @@
 			{
 				"command" : 1,
 				"file" : 0,
-				"line" : 71,
+				"line" : 81,
 				"parent" : 0
 			},
 			{
@@ -74,19 +74,19 @@
 			{
 				"command" : 5,
 				"file" : 0,
-				"line" : 65,
+				"line" : 75,
 				"parent" : 0
 			},
 			{
 				"command" : 6,
 				"file" : 0,
-				"line" : 45,
+				"line" : 46,
 				"parent" : 0
 			},
 			{
 				"command" : 7,
 				"file" : 0,
-				"line" : 50,
+				"line" : 52,
 				"parent" : 0
 			},
 			{
@@ -183,6 +183,10 @@
 				{
 					"backtrace" : 13,
 					"path" : "/home/liyujie/lubancat/zmq_install/include"
+				},
+				{
+					"backtrace" : 13,
+					"path" : "/home/liyujie/lubancat/ffmpeg/include"
 				},
 				{
 					"backtrace" : 13,
@@ -312,7 +316,12 @@
 				"role" : "libraryPath"
 			},
 			{
-				"fragment" : "-Wl,-rpath,/home/liyujie/lubancat/opencv_install/lib:/home/liyujie/lubancat/zmq_install/lib:/home/liyujie/lubancat/qt_install/qt-everywhere-src-5.15.17/ext/lib:",
+				"backtrace" : 9,
+				"fragment" : "-L/home/liyujie/lubancat/ffmpeg/lib",
+				"role" : "libraryPath"
+			},
+			{
+				"fragment" : "-Wl,-rpath,/home/liyujie/lubancat/opencv_install/lib:/home/liyujie/lubancat/zmq_install/lib:/home/liyujie/lubancat/ffmpeg/lib:/home/liyujie/lubancat/qt_install/qt-everywhere-src-5.15.17/ext/lib:",
 				"role" : "libraries"
 			},
 			{
@@ -353,6 +362,46 @@
 			{
 				"backtrace" : 10,
 				"fragment" : "-lv4l2",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "-lavcodec",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "-lavformat",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "-lavutil",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "-lswscale",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "-lx264",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "-lx265",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "-lz",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "-lnuma",
 				"role" : "libraries"
 			},
 			{
