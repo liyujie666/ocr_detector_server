@@ -14,7 +14,10 @@ FileCapture::FileCapture(const std::string& path)
 {
 }
 
-bool FileCapture::init() {
+bool FileCapture::init(std::shared_ptr<AsyncQueue<cv::Mat>> bgr_queue,std::shared_ptr<AsyncQueue<std::vector<uint8_t>>> nv12_queue) {
+    m_bgr_queue = bgr_queue;
+    m_nv12_queue = nv12_queue;
+
     m_is_running = false;
     if(isFile()){
         if(!initVideoMode()) return false;
@@ -28,51 +31,108 @@ bool FileCapture::init() {
     return true;
 }
 
-bool FileCapture::captureFrame(cv::Mat& frame_bgr,std::vector<uint8_t>& frame_nv12) {
-    if (!m_is_running) {
-        LOG_WARN("采集已停止");
-        return false;
-    }
+// bool FileCapture::captureFrame(cv::Mat& frame_bgr,std::vector<uint8_t>& frame_nv12) {
+//     if (!m_is_running) {
+//         LOG_WARN("采集已停止");
+//         return false;
+//     }
 
-    // 视频模式
-    if (m_is_video_mode) {
-        if (!m_cap.read(m_video_frame_bgr)) {
-            m_cap.set(cv::CAP_PROP_POS_FRAMES, 0); // 循环播放
-            if (!m_cap.read(m_video_frame_bgr)) {
-                LOG_ERROR("视频读取失败");
-                return false;
-            }
-        }
-        cv::Mat video_nv12;
-        if (!bgrToNV12(m_video_frame_bgr, video_nv12)) {  // 调用手动转换函数
-            LOG_ERROR("视频帧转 NV12 失败");
-            return false;
-        }
-        frame_bgr = m_video_frame_bgr.clone();
-        frame_nv12.assign(video_nv12.data, video_nv12.data + video_nv12.total());
-        return true;
-    }
+//     // 视频模式
+//     if (m_is_video_mode) {
+//         if (!m_cap.read(m_video_frame_bgr)) {
+//             m_cap.set(cv::CAP_PROP_POS_FRAMES, 0); // 循环播放
+//             if (!m_cap.read(m_video_frame_bgr)) {
+//                 LOG_ERROR("视频读取失败");
+//                 return false;
+//             }
+//         }
+//         cv::Mat video_nv12;
+//         if (!bgrToNV12(m_video_frame_bgr, video_nv12)) {  // 调用手动转换函数
+//             LOG_ERROR("视频帧转 NV12 失败");
+//             return false;
+//         }
+//         frame_bgr = m_video_frame_bgr.clone();
+//         frame_nv12.assign(video_nv12.data, video_nv12.data + video_nv12.total());
+//         return true;
+//     }
 
-    // 图片模式
-    std::lock_guard<std::mutex> lock(m_load_mutex);
-    if (m_nv12_cache.empty()) {
-        LOG_ERROR("图片列表为空");
-        return false;
-    }
-    // 获取当前图片并循环索引
-    // cv::Mat current_bgr = m_bgr_cache[m_current_image_idx];
-    cv::Mat current_nv12 = m_nv12_cache[m_current_image_idx];
-    // frame_bgr = current_bgr.clone();
-    frame_nv12.assign(current_nv12.data, current_nv12.data + current_nv12.total());
-    m_current_image_idx = (m_current_image_idx + 1) % m_nv12_cache.size();
+//     // 图片模式
+//     std::lock_guard<std::mutex> lock(m_load_mutex);
+//     if (m_nv12_cache.empty()) {
+//         LOG_ERROR("图片列表为空");
+//         return false;
+//     }
+//     // 获取当前图片并循环索引
+//     // cv::Mat current_bgr = m_bgr_cache[m_current_image_idx];
+//     cv::Mat current_nv12 = m_nv12_cache[m_current_image_idx];
+//     // frame_bgr = current_bgr.clone();
+//     frame_nv12.assign(current_nv12.data, current_nv12.data + current_nv12.total());
+//     m_current_image_idx = (m_current_image_idx + 1) % m_nv12_cache.size();
+//     return true;
+// }
+
+
+bool FileCapture::start(){
+    std::lock_guard<std::mutex> locker(m_thread_mutex);
+    if(!m_is_running.load()) return false;
+    m_is_running.store(true);
+    m_capture_thread = std::thread(&FileCapture::captureFrame,this);
     return true;
 }
 
+void FileCapture::captureFrame(){
+    cv::Mat frame_bgr;
+    std::vector<uint8_t> frame_nv12;
+
+    if (m_is_video_mode) {
+        while(m_is_running.load(std::memory_order_acquire)){
+            if (!m_cap.read(m_video_frame_bgr)) {
+                m_cap.set(cv::CAP_PROP_POS_FRAMES, 0); // 循环播放
+                if (!m_cap.read(m_video_frame_bgr)) {
+                    LOG_ERROR("视频读取失败");
+                    break;
+                }
+            }
+            cv::Mat video_nv12;
+            if (!bgrToNV12(m_video_frame_bgr, video_nv12)) {  // 调用手动转换函数
+                LOG_ERROR("视频帧转 NV12 失败");
+                break;
+            }
+            frame_bgr = m_video_frame_bgr.clone();
+            frame_nv12.assign(video_nv12.data, video_nv12.data + video_nv12.total());
+            if(!frame_bgr.empty()) m_bgr_queue->push(std::move(frame_bgr));
+            if(!frame_nv12.empty())m_nv12_queue->push(std::move(frame_nv12));
+            frame_nv12.clear();
+
+        }
+    }else{
+        // 图片模式
+        while(m_is_running.load(std::memory_order_acquire)){
+            { 
+                std::unique_lock<std::mutex> lock(m_load_mutex);
+                if (m_bgr_cache.empty()) {
+                    LOG_ERROR("图片列表为空");
+                    break;
+                }
+                // cv::Mat current_bgr = m_bgr_cache[m_current_image_idx];
+                // frame_bgr = current_bgr.clone(); 
+                frame_bgr = m_bgr_cache[m_current_image_idx];
+                m_current_image_idx = (m_current_image_idx + 1) % m_bgr_cache.size();
+            } 
+
+            if(!frame_bgr.empty()) m_bgr_queue->push(std::move(frame_bgr));
+        }
+
+    }
+
+    
+}
 void FileCapture::stop(){
     m_is_running = false;
     m_is_load_running = false;
 
     if(m_load_thread.joinable()) m_load_thread.join();
+    if(m_capture_thread.joinable()) m_capture_thread.join();
     if (m_cap.isOpened()) m_cap.release();
 
     std::lock_guard<std::mutex> lock(m_load_mutex);
@@ -157,7 +217,6 @@ bool FileCapture::initImageMode(){
 
     // 预加载第一批图片并转换为 NV12
     m_bgr_cache.clear();
-    m_nv12_cache.clear();
     m_total_image_count = m_image_paths.size();
     m_current_image_idx = 0;
     m_load_image_idx = 0;
@@ -170,19 +229,12 @@ bool FileCapture::initImageMode(){
             LOG_WARN("跳过无效图片：%s", m_image_paths[i].string().c_str());
             continue;
         }
-        cv::Mat img_nv12;
-        if (!bgrToNV12(img_bgr, img_nv12)) {  
-            LOG_WARN("图片转 NV12 失败：%s", m_image_paths[i].string().c_str());
-            continue;
-        }
-
         std::lock_guard<std::mutex> locker(m_load_mutex);
-        //m_bgr_cache.emplace_back(img_bgr);
-        m_nv12_cache.emplace_back(img_nv12);
+        m_bgr_cache.emplace_back(img_bgr);
         m_load_image_idx++;
     }
 
-    if (m_nv12_cache.empty()) {
+    if (m_bgr_cache.empty()) {
         LOG_ERROR("无可用图片");
         return false;
     }
@@ -191,7 +243,7 @@ bool FileCapture::initImageMode(){
     m_is_load_running = true;
     m_load_thread = std::thread(&FileCapture::loadImgToCache,this);
 
-    LOG_INFO("图片模式预加载成功：%d 张图片", m_nv12_cache.size());
+    LOG_INFO("图片模式预加载成功：%d 张图片", m_bgr_cache.size());
 
     return true;
 
@@ -257,18 +309,12 @@ void FileCapture::loadImgToCache(){
             LOG_WARN("跳过无效图片：%s", m_image_paths[i].string().c_str());
             continue;
         }
-        cv::Mat img_nv12;
-        if (!bgrToNV12(img_bgr, img_nv12)) {  
-            LOG_WARN("图片转 NV12 失败：%s", m_image_paths[i].string().c_str());
-            continue;
-        }
 
         std::lock_guard<std::mutex> locker(m_load_mutex);
-        //m_bgr_cache.emplace_back(img_bgr);
-        m_nv12_cache.emplace_back(img_nv12);
+        m_bgr_cache.emplace_back(img_bgr);
         m_load_image_idx++;
 
-        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        //std::this_thread::sleep_for(std::chrono::milliseconds(10));
     }
 
     m_is_load_running = false;

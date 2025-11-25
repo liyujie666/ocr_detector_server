@@ -18,7 +18,7 @@ public:
     bool init();
     // 返回：true=成功；frame_bgr=转换后的BGR格式（供OpenCV处理）；frame_nv12=原始NV12数据（供ZMQ传输）
     bool captureFrame(cv::Mat& frame_bgr, std::vector<uint8_t>& frame_nv12);
-    void stop();
+    void close();
 
     int width() const { return m_width;};
     int height() const { return m_height; }

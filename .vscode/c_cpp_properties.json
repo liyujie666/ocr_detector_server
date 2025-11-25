@@ -16,7 +16,7 @@
                 "/home/liyujie/projects_lubancat/face_recognition/capture/include",
                 "/home/liyujie/lubancat/opencv_install/include",
                 "/home/liyujie/lubancat/zmq_install/include",
-                "/home/liyujie/lubancat/ffmpeg/include",
+                "/home/liyujie/lubancat/ffmpeg_install/include",
                 "/home/liyujie/lubancat/sysroot/usr/include",
                 "/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu"
             ],

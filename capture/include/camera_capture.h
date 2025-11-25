@@ -5,6 +5,7 @@
 #include <vector>
 #include <mutex>
 #include <memory>
+#include <thread>
 #include <linux/videodev2.h>
 #include <opencv2/core/core.hpp>
 
@@ -16,8 +17,11 @@ enum CameraType{
 class CameraCapture : public CaptureBase {
 public:
     CameraCapture(const std::string& dev_path, int width, int height,CameraType type);
-    bool init() override;
-    bool captureFrame(cv::Mat& frame_bgr,std::vector<uint8_t>& frame_nv12) override;
+    ~CameraCapture() override;
+    bool init(std::shared_ptr<AsyncQueue<cv::Mat>> bgr_queue,std::shared_ptr<AsyncQueue<std::vector<uint8_t>>> nv12_queue) override;
+    // bool captureFrame(cv::Mat& frame_bgr,std::vector<uint8_t>& frame_nv12) override;
+    void captureFrame();
+    bool start() override;
     void stop() override;
     void reset() override;
 
@@ -25,6 +29,11 @@ private:
     std::string m_dev_path;
     int m_width;
     int m_height;
+    std::thread m_capture_thread;
     CameraType m_cur_type;
+    std::shared_ptr<AsyncQueue<cv::Mat>> m_bgr_queue;
+    std::shared_ptr<AsyncQueue<std::vector<uint8_t>>> m_nv12_queue;
     std::unique_ptr<V4L2Capture> m_v4l2_capture;
+    std::atomic<bool> m_is_running;  
+    std::mutex m_thread_mutex; 
 };

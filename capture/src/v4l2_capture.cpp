@@ -23,7 +23,7 @@ V4L2Capture::V4L2Capture(const std::string& dev_node, int width, int height, int
 }
 
 V4L2Capture::~V4L2Capture() {
-    stop();
+    close();
 }
 
 bool V4L2Capture::init() {
@@ -48,7 +48,7 @@ bool V4L2Capture::init() {
 
     if(ioctl(m_fd,VIDIOC_S_FMT,&fmt) < 0){
         LOG_ERROR("视频格式设置失败");
-        close(m_fd);
+        ::close(m_fd);
         m_fd = -1;
         return false;
     }
@@ -66,7 +66,7 @@ bool V4L2Capture::init() {
 
     if(ioctl(m_fd,VIDIOC_REQBUFS,&req) < 0){
         LOG_ERROR("mmap缓冲区申请失败");
-        close(m_fd);
+        ::close(m_fd);
         m_fd = -1;
         return false;
     }
@@ -84,7 +84,7 @@ bool V4L2Capture::init() {
 
         if (ioctl(m_fd, VIDIOC_QUERYBUF, &buf) < 0) {
             LOG_ERROR("VIDIOC_QUERYBUF failed");
-            stop(); // 出错后释放已分配资源
+            close(); // 出错后释放已分配资源
             return false;
         }
 
@@ -98,7 +98,7 @@ bool V4L2Capture::init() {
 
             if (m_mptr[i][p] == MAP_FAILED) {
                 LOG_ERROR("mmap缓冲区映射失败");
-                stop();
+                close();
                 return false;
             }
         }
@@ -117,7 +117,7 @@ bool V4L2Capture::init() {
 
         if (ioctl(m_fd, VIDIOC_QBUF, &buf) < 0) {
             LOG_ERROR("VIDIOC_QBUF failed");
-            stop();
+            close();
             return false;
         }
     }
@@ -126,7 +126,7 @@ bool V4L2Capture::init() {
     enum v4l2_buf_type type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
     if (ioctl(m_fd, VIDIOC_STREAMON, &type) < 0) {
         LOG_ERROR("VIDIOC_STREAMON failed");
-        stop();
+        close();
         return false;
     }
 
@@ -140,8 +140,7 @@ bool V4L2Capture::init() {
 
 
 bool V4L2Capture::captureFrame(cv::Mat& frame_bgr, std::vector<uint8_t>& frame_nv12) {
-    std::lock_guard<std::mutex> lock(m_mutex);
-
+    std::lock_guard<std::mutex> lock(m_mutex); 
     if(!m_is_initialized || m_fd < 0){
         LOG_ERROR("设备未初始化或已关闭");
         return false;
@@ -187,12 +186,8 @@ bool V4L2Capture::captureFrame(cv::Mat& frame_bgr, std::vector<uint8_t>& frame_n
 
     return true;
 }
-
-void V4L2Capture::stop() {
-    std::lock_guard<std::mutex> lock(m_mutex);
-
+void V4L2Capture::close() {
     if (!m_is_initialized) return;
-
     // 停流
     enum v4l2_buf_type type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
     ioctl(m_fd, VIDIOC_STREAMOFF, &type);
@@ -210,7 +205,7 @@ void V4L2Capture::stop() {
 
     // 关闭设备
     if (m_fd >= 0) {
-        close(m_fd);
+        ::close(m_fd);
         m_fd = -1;
     }
 

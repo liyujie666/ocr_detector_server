@@ -75,7 +75,7 @@ bool ZMQHelper::sendMsg(zmq::socket_t& socket,const NetMsg& msg){
     zmq::message_t send_msg(data_len);
     memcpy(send_msg.data(), packed_data.data(), data_len);
 
-    // 发送消息体（新接口兼容旧的 send 调用，无需修改）
+    // 发送消息体
     auto send_res = socket.send(send_msg, send_flags::none);
     if(!send_res){
         std::cerr << "[ZMQHelper] 消息发送不完整：预期 " << data_len << " 字节" << std::endl;

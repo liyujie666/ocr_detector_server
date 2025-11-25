@@ -18,6 +18,7 @@ endif()
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/liyujie/projects_lubancat/face_recognition/common/src/*.cpp")
 set(OLD_GLOB
   "/home/liyujie/projects_lubancat/face_recognition/common/src/face_def.cpp"
+  "/home/liyujie/projects_lubancat/face_recognition/common/src/ffmpeg_codec.cpp"
   "/home/liyujie/projects_lubancat/face_recognition/common/src/fps_utils.cpp"
   "/home/liyujie/projects_lubancat/face_recognition/common/src/logger.cpp"
   "/home/liyujie/projects_lubancat/face_recognition/common/src/zmq_helper.cpp"
@@ -41,6 +42,7 @@ endif()
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/liyujie/projects_lubancat/face_recognition/server/src/*.cpp")
 set(OLD_GLOB
   "/home/liyujie/projects_lubancat/face_recognition/server/src/capture_controller.cpp"
+  "/home/liyujie/projects_lubancat/face_recognition/server/src/encode_thread.cpp"
   "/home/liyujie/projects_lubancat/face_recognition/server/src/face_detector.cpp"
   "/home/liyujie/projects_lubancat/face_recognition/server/src/server_controller.cpp"
   )

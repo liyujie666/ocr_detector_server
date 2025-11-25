@@ -175,18 +175,34 @@ RecognitionResult RecognitionResult::deserialize(const std::vector<uint8_t>& dat
 std::string NetMsg::pack() const {
     std::string result;
 
-    // 1. 打包 msg_type（int32_t + 网络字节序）
+    // 1. 打包 msg_type (int32_t + 网络字节序)
     int32_t msg_type_n = htonl(static_cast<int32_t>(msg_type));
     result += toBinary(msg_type_n);
 
-    // 2. 打包 frame_id（int32_t + 网络字节序）
+    // 2. 打包 frame_id (int32_t + 网络字节序)
     int32_t frame_id_n = htonl(frame_id);
     result += toBinary(frame_id_n);
 
-    // 3. 打包 timestamp（长度前缀+内容）
+    // 3. 打包 timestamp (长度前缀 + 内容)
     result += serializeString(timestamp);
 
-    // 4. 打包 data（长度前缀+内容，二进制安全）
+    // // 4. 打包 pts (int64_t + 网络字节序)
+    // int64_t pts_n = static_cast<int64_t>(htonll(static_cast<uint64_t>(pts)));
+    // result += toBinary(pts_n);
+
+    // // 5. 打包 dts (int64_t + 网络字节序)
+    // int64_t dts_n = static_cast<int64_t>(htonll(static_cast<uint64_t>(dts)));
+    // result += toBinary(dts_n);
+
+    // // 6. 打包 flags (int32_t + 网络字节序)
+    // int32_t flags_n = htonl(static_cast<int32_t>(flags));
+    // result += toBinary(flags_n);
+
+    // // 7. 打包 stream_index (int32_t + 网络字节序)
+    // int32_t stream_index_n = htonl(static_cast<int32_t>(stream_index));
+    // result += toBinary(stream_index_n);
+
+    // 8. 打包 data (长度前缀 + 内容，二进制安全)
     result += serializeString(data);
 
     return result;
@@ -197,7 +213,7 @@ NetMsg NetMsg::unpack(const std::string& packed_data) {
     size_t offset = 0;
     const size_t total_len = packed_data.size();
 
-    // 解包 msg_type
+    // 1. 解包 msg_type
     if (offset + sizeof(int32_t) > total_len) {
         throw std::runtime_error("NetMsg missing msg_type (total_len=" + std::to_string(total_len) + ")");
     }
@@ -205,7 +221,7 @@ NetMsg NetMsg::unpack(const std::string& packed_data) {
     msg.msg_type = static_cast<MsgType>(ntohl(msg_type_n));
     offset += sizeof(int32_t);
 
-    // 解包 frame_id
+    // 2. 解包 frame_id
     if (offset + sizeof(int32_t) > total_len) {
         throw std::runtime_error("NetMsg missing frame_id (offset=" + std::to_string(offset) + ")");
     }
@@ -213,13 +229,45 @@ NetMsg NetMsg::unpack(const std::string& packed_data) {
     msg.frame_id = ntohl(frame_id_n);
     offset += sizeof(int32_t);
 
-    // 解包 timestamp
+    // 3. 解包 timestamp
     msg.timestamp = deserializeString(packed_data, offset);
 
-    // 解包 data
+    // // 4. 解包 pts
+    // if (offset + sizeof(int64_t) > total_len) {
+    //     throw std::runtime_error("NetMsg missing pts (offset=" + std::to_string(offset) + ")");
+    // }
+    // int64_t pts_n = fromBinary<int64_t>(packed_data, offset);
+    // msg.pts = static_cast<int64_t>(ntohll(static_cast<uint64_t>(pts_n)));
+    // offset += sizeof(int64_t);
+
+    // // 5. 解包 dts
+    // if (offset + sizeof(int64_t) > total_len) {
+    //     throw std::runtime_error("NetMsg missing dts (offset=" + std::to_string(offset) + ")");
+    // }
+    // int64_t dts_n = fromBinary<int64_t>(packed_data, offset);
+    // msg.dts = static_cast<int64_t>(ntohll(static_cast<uint64_t>(dts_n)));
+    // offset += sizeof(int64_t);
+
+    // // 6. 解包 flags
+    // if (offset + sizeof(int32_t) > total_len) {
+    //     throw std::runtime_error("NetMsg missing flags (offset=" + std::to_string(offset) + ")");
+    // }
+    // int32_t flags_n = fromBinary<int32_t>(packed_data, offset);
+    // msg.flags = ntohl(flags_n);
+    // offset += sizeof(int32_t);
+
+    // // 7. 解包 stream_index
+    // if (offset + sizeof(int32_t) > total_len) {
+    //     throw std::runtime_error("NetMsg missing stream_index (offset=" + std::to_string(offset) + ")");
+    // }
+    // int32_t stream_index_n = fromBinary<int32_t>(packed_data, offset);
+    // msg.stream_index = ntohl(stream_index_n);
+    // offset += sizeof(int32_t);
+
+    // 8. 解包 data
     msg.data = deserializeString(packed_data, offset);
 
-    // 校验是否有多余数据
+    // 9. 校验是否有多余数据
     if (offset != total_len) {
         throw std::runtime_error("NetMsg extra data (offset=" + std::to_string(offset) + ", total=" + std::to_string(total_len) + ")");
     }

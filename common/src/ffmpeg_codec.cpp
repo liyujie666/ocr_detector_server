@@ -4,8 +4,6 @@
 
 FFmpegCodec::FFmpegCodec(){
     av_log_set_level(AV_LOG_ERROR);
-    av_register_all();
-    avcodec_register_all();
 }
 FFmpegCodec::~FFmpegCodec(){
     releaseEncoder();
@@ -22,11 +20,11 @@ bool FFmpegCodec::initEncoder(const CodecParams& codecParams){
     m_codec_params = codecParams;
     switch (m_codec_params.codec_type)
     {
-    case CodecType::H264: m_encoder = avcodec_find_encoder(AV_CODEC_ID_H264);break;
-    case CodecType::H265: m_encoder = avcodec_find_encoder(AV_CODEC_ID_HEVC);break;
-    default:
-        LOG_ERROR("不支持此类型编码");
-        break;
+        case CodecType::H264: m_encoder = avcodec_find_encoder(AV_CODEC_ID_H264);break;
+        case CodecType::H265: m_encoder = avcodec_find_encoder(AV_CODEC_ID_HEVC);break;
+        default:
+            LOG_ERROR("不支持此类型编码");
+            break;
     }   
 
     if (!m_encoder) {
@@ -210,17 +208,132 @@ bool FFmpegCodec::encode(std::vector<uint8_t>& frame_nv12,AVPacket** outPkt){
     return true;
 }
 bool FFmpegCodec::decode(AVPacket* pkt,std::vector<uint8_t>& frame_nv12){
+    std::lock_guard<std::mutex> locker(m_encode_mutex);
+    if(!m_is_dec_inited || !pkt || pkt->size <=0){
+        LOG_ERROR("解码器未初始化或输入无效");
+        return false;
+    }
+
+    int ret = avcodec_send_packet(m_decode_ctx,pkt);
+    if (ret != AVERROR(EAGAIN) && !checkRet(ret, "发送数据包到解码器失败")) {
+        return false;
+    }
+
+    while(true){
+        ret = avcodec_receive_frame(m_decode_ctx,m_dec_frame);
+        if(ret != AVERROR(EAGAIN)){
+            LOG_WARN("解码器暂无帧输出");
+            break;
+        }else if(ret != AVERROR_EOF){
+            LOG_WARN("解码结束");
+            break;
+        }else if(!checkRet(ret,"解码器接收帧失败")){
+            return false;
+        }
+
+        if(m_dec_frame->format != AV_PIX_FMT_NV12){
+            LOG_ERROR("解码输出格式不匹配（预期NV12，实际：%d）", m_dec_frame->format);
+            continue; 
+        }
+
+        int y_size = m_dec_frame->width * m_dec_frame->height;
+        int uv_size = y_size / 2;
+        int total_size = y_size + uv_size;
+
+        frame_nv12.resize(total_size);
+        memcpy(frame_nv12.data(),m_dec_frame->data[0],y_size);
+        memcpy(frame_nv12.data() + y_size,m_dec_frame->data[1],uv_size);
+
+    }
+    
+    return true;
 
 }
 
-bool FFmpegCodec::flushEncoder(){
+bool FFmpegCodec::flushEncoder(std::vector<AVPacket*>& outPkts){
+    std::lock_guard<std::mutex> locker(m_encode_mutex);
+    if (!m_is_enc_inited) {
+        LOG_ERROR("编码器未初始化，无法刷新");
+        return false;
+    }
+    int ret = 0;
 
+    ret = avcodec_send_frame(m_encode_ctx, nullptr);
+    if (ret != AVERROR_EOF && !checkRet(ret, "刷新编码器发送失败")) {
+        return false;
+    }
+
+    while (true) {
+        AVPacket* pkt = av_packet_alloc();
+        ret = avcodec_receive_packet(m_encode_ctx, pkt);
+
+        if (ret == AVERROR_EOF) {
+            av_packet_free(&pkt);
+            break;
+        } else if (ret == AVERROR(EAGAIN)) {
+            av_packet_free(&pkt);
+            continue;
+        } else if (!checkRet(ret, "接收刷新帧失败")) {
+            av_packet_free(&pkt);
+            return false;
+        }
+
+        // 收集有效编码包
+        outPkts.push_back(pkt);
+        LOG_DEBUG("刷新编码器：输出缓存帧，包大小=%d字节", pkt->size);
+    }
+
+    LOG_INFO("编码器刷新完成，共输出%d个缓存帧", outPkts.size());
+    return true;
 }
 void FFmpegCodec::releaseEncoder(){
+    std::lock_guard<std::mutex> locker(m_encode_mutex);
+    if(!m_is_enc_inited) return;
+
+    // 释放硬件编码上下文
+    if(m_encode_ctx && m_encode_ctx->hw_device_ctx){
+        av_buffer_unref(&m_encode_ctx->hw_device_ctx);
+    }
+
+    // 释放编码帧
+    if(m_enc_frame){
+        av_frame_free(&m_enc_frame);
+        m_enc_frame = nullptr;
+    }
+
+    // 释放编码器上下文
+    if(m_encode_ctx){
+        avcodec_free_context(&m_encode_ctx);
+        m_encode_ctx = nullptr;
+    }
+
+    m_encoder = nullptr;
+    m_is_enc_inited = false;
+    m_enc_frame_idx = 0;
+
+    LOG_INFO("FFmpeg编码器资源释放成功");
 
 }
 void FFmpegCodec::releaseDecoder(){
+    std::lock_guard<std::mutex> locker(m_decode_mutex);
+    if(!m_is_dec_inited) return;
 
+    // 释放编码帧
+    if(m_dec_frame){
+        av_frame_free(&m_dec_frame);
+        m_dec_frame = nullptr;
+    }
+
+    // 释放编码器上下文
+    if(m_decode_ctx){
+        avcodec_free_context(&m_decode_ctx);
+        m_decode_ctx = nullptr;
+    }
+
+    m_decoder = nullptr;
+    m_is_dec_inited = false;
+
+    LOG_INFO("FFmpeg解码器资源释放成功");
 }
 
 CodecParams FFmpegCodec::getCodecParams() const{
@@ -228,7 +341,7 @@ CodecParams FFmpegCodec::getCodecParams() const{
 }
 
 bool FFmpegCodec::checkRet(int ret, const std::string& err_msg){
-    if(ret > 0) return true;
+    if(ret >= 0) return true;
     char err_buf[1024] = {0};
     av_strerror(ret,err_buf,sizeof(err_buf));
     LOG_ERROR("%s : %s (错误码：%d)",err_msg.c_str(),err_buf,ret);

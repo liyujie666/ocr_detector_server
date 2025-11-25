@@ -7,6 +7,29 @@
 #include <cstring>
 #include <arpa/inet.h>  // 字节序转换 htonl/ntohl
 
+#if defined(_WIN32)
+#include <winsock2.h>
+inline uint64_t htonll(uint64_t value) {
+    if (htonl(1) == 1) {
+        return value;
+    } else {
+        return (static_cast<uint64_t>(htonl(static_cast<uint32_t>(value))) << 32) |
+               htonl(static_cast<uint32_t>(value >> 32));
+    }
+}
+
+inline uint64_t ntohll(uint64_t value) {
+    return htonll(value);
+}
+#else
+inline uint64_t htonll(uint64_t x) {
+    return (uint64_t)htonl((uint32_t)(x >> 32)) | ((uint64_t)htonl((uint32_t)x) << 32);
+}
+inline uint64_t ntohll(uint64_t x) {
+    return htonll(x);
+}
+#endif
+
 template<typename T>
 std::string toBinary(const T& data) {
     std::string buf;
@@ -86,6 +109,7 @@ enum MsgType {
     MSG_REGISTER_RSP,
     MSG_RECOGNITION_RESULT,
     MSG_VIDEO_FRAME,
+    MSG_IMAGE_DATA,
     MSG_ERROR
 };
 
@@ -128,6 +152,12 @@ struct NetMsg {
     std::string data;
     int frame_id;
     std::string timestamp;
+
+    // AVPacket 的元数据
+    // int64_t pts;
+    // int64_t dts;
+    // int flags;
+    // int stream_index;
 
     std::string pack() const; 
     static NetMsg unpack(const std::string& packed_data); 

@@ -36,7 +36,7 @@ public:
     bool encode(std::vector<uint8_t>& frame_nv12,AVPacket** outPkt);
     bool decode(AVPacket* pkt,std::vector<uint8_t>& frame_nv12);
 
-    bool flushEncoder();
+    bool flushEncoder(std::vector<AVPacket*>& outPkts);
 
     void releaseEncoder();
     void releaseDecoder();

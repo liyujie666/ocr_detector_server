@@ -40,13 +40,13 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/capture/include
     /home/liyujie/lubancat/opencv_install/include
     /home/liyujie/lubancat/zmq_install/include
-    /home/liyujie/lubancat/ffmpeg/include
+    /home/liyujie/lubancat/ffmpeg_include/include
 )
 
 target_link_directories(${PROJECT_NAME} PRIVATE
     /home/liyujie/lubancat/opencv_install/lib
     /home/liyujie/lubancat/zmq_install/lib
-    /home/liyujie/lubancat/ffmpeg/lib
+    /home/liyujie/lubancat/ffmpeg_install/lib
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
@@ -55,27 +55,26 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     opencv_imgproc
     opencv_highgui 
     opencv_face
-    stdc++fs
     ${ZeroMQ_LIBRARIES} 
     zmq
+    avcodec
+    avformat
+    swscale
+    avutil
+    x264
+    z
+    stdc++fs
     pthread
     dl
     rt
     v4l2
-    avcodec
-    avformat
-    avutil
-    swscale
-    x264
-    x265
-    z
-    numa
 )
 
 target_link_options(${PROJECT_NAME} PRIVATE
     -Wl,--start-group -Wl,--end-group
     -fno-gnu-unique -Wl,--no-as-needed
-    -static-libstdc++
+    # -static-libstdc++
+
 )
 
 install(TARGETS ${PROJECT_NAME} DESTINATION /home/liyujie/projects_lubancat/face_recognition)
