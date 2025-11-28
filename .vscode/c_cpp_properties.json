@@ -14,11 +14,14 @@
                 "/home/liyujie/projects_lubancat/face_recognition/common/include",
                 "/home/liyujie/projects_lubancat/face_recognition/server/include",
                 "/home/liyujie/projects_lubancat/face_recognition/capture/include",
+                "/home/liyujie/projects_lubancat/face_recognition/dectector/include",
                 "/home/liyujie/lubancat/opencv_install/include",
                 "/home/liyujie/lubancat/zmq_install/include",
                 "/home/liyujie/lubancat/ffmpeg_install/include",
                 "/home/liyujie/lubancat/sysroot/usr/include",
-                "/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu"
+                "/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu",
+                "/home/liyujie/lubancat/arm_python_3.10.12/include/python3.10",
+                "/home/liyujie/lubancat/arm_python_3.10.12/include/numpy"
             ],
             "defines": [],
             "compilerArgs": []

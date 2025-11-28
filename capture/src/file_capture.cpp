@@ -10,12 +10,17 @@ const std::vector<std::string> SUPPORTED_IMAGE_EXTS = {
 FileCapture::FileCapture(const std::string& path)
     : m_path(path), 
     m_current_image_idx(0), 
-    m_is_video_mode(false) 
+    m_is_video_mode(false),
+    m_frame_id(0)
 {
 }
 
-bool FileCapture::init(std::shared_ptr<AsyncQueue<cv::Mat>> bgr_queue,std::shared_ptr<AsyncQueue<std::vector<uint8_t>>> nv12_queue) {
-    m_bgr_queue = bgr_queue;
+bool FileCapture::init(std::shared_ptr<AsyncQueue<BgrFrame>> encode_bgr_queue,
+    std::shared_ptr<AsyncQueue<BgrFrame>> ocr_bgr_queue,
+    std::shared_ptr<AsyncQueue<std::vector<uint8_t>>> nv12_queue) 
+{
+    m_encode_bgr_queue = encode_bgr_queue;
+    m_ocr_bgr_queue = ocr_bgr_queue;
     m_nv12_queue = nv12_queue;
 
     m_is_running = false;
@@ -81,7 +86,7 @@ bool FileCapture::start(){
 }
 
 void FileCapture::captureFrame(){
-    cv::Mat frame_bgr;
+    BgrFrame bgrFrameEncode,bgrFrameOcr;
     std::vector<uint8_t> frame_nv12;
 
     if (m_is_video_mode) {
@@ -98,9 +103,13 @@ void FileCapture::captureFrame(){
                 LOG_ERROR("视频帧转 NV12 失败");
                 break;
             }
-            frame_bgr = m_video_frame_bgr.clone();
             frame_nv12.assign(video_nv12.data, video_nv12.data + video_nv12.total());
-            if(!frame_bgr.empty()) m_bgr_queue->push(std::move(frame_bgr));
+
+            BgrFrame bgrFrame;
+            bgrFrame.id = m_frame_id++;
+            bgrFrame.data = m_video_frame_bgr.clone();
+
+            if(!m_video_frame_bgr.empty()) m_encode_bgr_queue->push(std::move(bgrFrame));
             if(!frame_nv12.empty())m_nv12_queue->push(std::move(frame_nv12));
             frame_nv12.clear();
 
@@ -108,19 +117,34 @@ void FileCapture::captureFrame(){
     }else{
         // 图片模式
         while(m_is_running.load(std::memory_order_acquire)){
+            auto frame_start = std::chrono::steady_clock::now();
             { 
                 std::unique_lock<std::mutex> lock(m_load_mutex);
                 if (m_bgr_cache.empty()) {
                     LOG_ERROR("图片列表为空");
                     break;
                 }
-                // cv::Mat current_bgr = m_bgr_cache[m_current_image_idx];
-                // frame_bgr = current_bgr.clone(); 
-                frame_bgr = m_bgr_cache[m_current_image_idx];
+                
+                bgrFrameEncode.id = m_frame_id;
+                bgrFrameEncode.data = m_bgr_cache[m_current_image_idx];
+
+                bgrFrameOcr.id = m_frame_id;
+                bgrFrameOcr.data = m_bgr_cache[m_current_image_idx];
+
                 m_current_image_idx = (m_current_image_idx + 1) % m_bgr_cache.size();
             } 
 
-            if(!frame_bgr.empty()) m_bgr_queue->push(std::move(frame_bgr));
+            m_encode_bgr_queue->push(std::move(bgrFrameEncode));
+            m_ocr_bgr_queue->push(std::move(bgrFrameOcr));
+            m_frame_id++;
+            //std::cout << "m_frame_id : " << m_frame_id << std::endl;
+
+            auto frame_end = std::chrono::steady_clock::now();
+            auto frame_duration = std::chrono::duration_cast<std::chrono::milliseconds>(frame_end - frame_start).count();
+            int sleep_ms = m_interval_ms - frame_duration;
+            if (sleep_ms > 0) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(sleep_ms));
+            }
         }
 
     }
@@ -139,6 +163,7 @@ void FileCapture::stop(){
     m_bgr_cache.clear();
     m_nv12_cache.clear();
     m_image_paths.clear();
+    m_frame_id = 0;
     LOG_INFO("采集停止（%s模式）", m_is_video_mode ? "视频" : "图片");
 }
 
@@ -215,7 +240,7 @@ bool FileCapture::initImageMode(){
         return false;
     }
 
-    // 预加载第一批图片并转换为 NV12
+    // 预加载第一批图片
     m_bgr_cache.clear();
     m_total_image_count = m_image_paths.size();
     m_current_image_idx = 0;

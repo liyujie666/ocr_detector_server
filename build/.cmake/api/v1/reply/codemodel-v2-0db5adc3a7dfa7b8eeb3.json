@@ -7,10 +7,10 @@
 				{
 					"build" : ".",
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-.-757e7ef5163268b9df84.json",
+					"jsonFile" : "directory-.-43cedf07c778e81039d9.json",
 					"minimumCMakeVersion" : 
 					{
-						"string" : "3.10"
+						"string" : "3.12"
 					},
 					"projectIndex" : 0,
 					"source" : ".",
@@ -40,7 +40,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "face_recognition::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-face_recognition-4331894df19b0e9270e4.json",
+					"jsonFile" : "target-face_recognition-3d1adea96cf3728974e4.json",
 					"name" : "face_recognition",
 					"projectIndex" : 0
 				}

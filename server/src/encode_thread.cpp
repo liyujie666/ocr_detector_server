@@ -2,6 +2,7 @@
 #include "ffmpeg_codec.h"
 #include "async_queue.h"
 #include "logger.h"
+#include "face_def.h"
 EncodeThread::EncodeThread():m_is_running(false),
     m_is_camera_type_inited(false),
     m_is_file_type_inited(false)
@@ -32,8 +33,8 @@ bool EncodeThread::init_camera_params(const CodecParams& codec_params,std::share
 
 }
 
-bool EncodeThread::init_file_params(std::shared_ptr<AsyncQueue<cv::Mat>> bgr_queue,
-                std::shared_ptr<AsyncQueue<std::vector<uint8_t>>> compressed_queue,
+bool EncodeThread::init_file_params(std::shared_ptr<AsyncQueue<BgrFrame>> bgr_queue,
+                std::shared_ptr<AsyncQueue<BgrPacket>> compressed_queue,
                 const std::string& format,int quality,int width,int height){
     if(!bgr_queue || !compressed_queue){
         LOG_ERROR("队列未创建");
@@ -165,33 +166,34 @@ void EncodeThread::runCamera(){
 
 void EncodeThread::runFile(){
 
-    cv::Mat frame_bgr;
-    std::vector<uint8_t> compressed_data;
+    BgrFrame bgrFrame;
+    BgrPacket bgrPacket;
 
     while(m_is_running.load()){
-        if(!m_bgr_queue->pop(frame_bgr)){
+        if(!m_bgr_queue->pop(bgrFrame)){
             std::this_thread::sleep_for(std::chrono::microseconds(10));
             continue;
         }
 
-        if(frame_bgr.empty()){
+        if(bgrFrame.data.empty()){
             continue;
         }
 
-        compressed_data.clear();
+        bgrPacket.id = bgrFrame.id;
+        bgrPacket.data.clear();
         cv::Mat resized;
-        cv::resize(frame_bgr, resized, cv::Size(m_width, m_height));
+        cv::resize(bgrFrame.data, resized, cv::Size(m_width, m_height));
         auto startTime = std::chrono::steady_clock::now();
 
-        if(!cv::imencode(m_compress_format,resized,compressed_data,m_file_encode_params)){
+        if(!cv::imencode(m_compress_format,resized,bgrPacket.data,m_file_encode_params)){
             LOG_ERROR("当前帧压缩失败");
             continue;
         }
         auto endTime = std::chrono::steady_clock::now();
         auto duration = std::chrono::duration_cast<std::chrono::microseconds>(endTime - startTime).count();
-        LOG_INFO("编码耗时：%ld ms",duration);
+        LOG_INFO("编码耗时：%.2f ms",duration / 1000.0);
 
-        if(!m_compressed_queue->push(std::move(compressed_data))){
+        if(!m_compressed_queue->push(std::move(bgrPacket))){
             LOG_ERROR("当前帧入队失败");
         }
         //LOG_INFO("image compressed queue size : %d",m_compressed_queue->size());

@@ -23,7 +23,9 @@ public:
     
     virtual ~FileCapture() noexcept override = default;
 
-    bool init(std::shared_ptr<AsyncQueue<cv::Mat>> bgr_queue,std::shared_ptr<AsyncQueue<std::vector<uint8_t>>> nv12_queue) override;
+    bool init(std::shared_ptr<AsyncQueue<BgrFrame>> encode_bgr_queue,
+            std::shared_ptr<AsyncQueue<BgrFrame>> ocr_bgr_queue,
+            std::shared_ptr<AsyncQueue<std::vector<uint8_t>>> nv12_queue) override;
     // bool captureFrame(cv::Mat& frame_bgr, std::vector<uint8_t>& frame_nv12) override;
     bool start() override;
     void captureFrame() override;
@@ -45,7 +47,8 @@ private:
 
 private:
     std::filesystem::path m_path;          // 存储文件/文件夹路径
-    std::shared_ptr<AsyncQueue<cv::Mat>> m_bgr_queue;
+    std::shared_ptr<AsyncQueue<BgrFrame>> m_encode_bgr_queue;
+    std::shared_ptr<AsyncQueue<BgrFrame>> m_ocr_bgr_queue;
     std::shared_ptr<AsyncQueue<std::vector<uint8_t>>> m_nv12_queue;
     std::atomic<bool> m_is_running;  
     std::thread m_capture_thread; 
@@ -69,5 +72,7 @@ private:
     const int CACHE_THRESHOLD = 20;
     int m_total_image_count;
     int m_load_image_idx;
+
+    std::atomic<int> m_frame_id;
     
 };

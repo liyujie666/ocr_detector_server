@@ -1,10 +1,15 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.12)
 set(CMAKE_TOOLCHAIN_FILE /home/liyujie/opencv/toolchain.cmake)
 project(face_recognition LANGUAGES CXX)
 
 add_compile_options(-frtti -fexceptions -std=c++14)
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Python
+set(PYTHON_INCLUDE_DIR "/home/liyujie/lubancat/arm_python_3.10.12/include/python3.10")
+set(PYTHON_LIBRARY "/home/liyujie/lubancat/arm_python_3.10.12/lib/libpython3.10.so")
+
 
 # Qt
 set(Qt5_DIR /home/liyujie/lubancat/qt_install/qt-everywhere-src-5.15.17/ext/lib/cmake/Qt5)
@@ -26,8 +31,8 @@ file(GLOB_RECURSE SRC_FILES
      ${CMAKE_CURRENT_SOURCE_DIR}/common/src/*.cpp
      ${CMAKE_CURRENT_SOURCE_DIR}/server/src/*.cpp
      ${CMAKE_CURRENT_SOURCE_DIR}/capture/src/*.cpp
+     ${CMAKE_CURRENT_SOURCE_DIR}/dectector/src/*.cpp
 )
-
 
 LIST(FILTER SRC_FILES EXCLUDE REGEX "CMakeFiles/.*\\.cpp$")
 
@@ -38,15 +43,20 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/common/include        
     ${CMAKE_CURRENT_SOURCE_DIR}/server/include
     ${CMAKE_CURRENT_SOURCE_DIR}/capture/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/dectector/include
     /home/liyujie/lubancat/opencv_install/include
     /home/liyujie/lubancat/zmq_install/include
     /home/liyujie/lubancat/ffmpeg_include/include
+    ${PYTHON_INCLUDE_DIR}
+    /home/liyujie/lubancat/arm_python_3.10.12/include/numpy
 )
 
 target_link_directories(${PROJECT_NAME} PRIVATE
     /home/liyujie/lubancat/opencv_install/lib
     /home/liyujie/lubancat/zmq_install/lib
     /home/liyujie/lubancat/ffmpeg_install/lib
+    /home/liyujie/lubancat/arm_python_3.10.12/config/config-3.10-aarch64-linux-gnu
+    /home/liyujie/lubancat/arm_python_3.10.12/lib 
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
@@ -54,8 +64,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     opencv_core
     opencv_imgproc
     opencv_highgui 
-    opencv_face
     ${ZeroMQ_LIBRARIES} 
+    ${PYTHON_LIBRARY}
     zmq
     avcodec
     avformat
@@ -74,7 +84,6 @@ target_link_options(${PROJECT_NAME} PRIVATE
     -Wl,--start-group -Wl,--end-group
     -fno-gnu-unique -Wl,--no-as-needed
     # -static-libstdc++
-
 )
 
 install(TARGETS ${PROJECT_NAME} DESTINATION /home/liyujie/projects_lubancat/face_recognition)

@@ -26,6 +26,23 @@ std::string deserializeString(const std::string& data, size_t& offset) {
     return str;
 }
 
+
+std::string deserializeString(const uint8_t* data, size_t& offset) {
+    if (data == nullptr) {
+        throw std::runtime_error("deserializeString: data pointer is null");
+    }
+    // 1. 先读取字符串长度（uint32_t，网络字节序）
+    uint32_t len_n = fromBinary<uint32_t>(data, offset);
+    uint32_t len = ntohl(len_n);
+
+    // 2. 再读取 len 字节的字符串内容
+    // 注意：这里应确保 data + offset 有至少 len 个字节可用
+    std::string str(reinterpret_cast<const char*>(data + offset), len);
+    offset += len;
+
+    return str;
+}
+
 std::string serializeFloatVector(const std::vector<float>& vec) {
     std::string result;
     uint32_t len = static_cast<uint32_t>(vec.size());
@@ -87,19 +104,28 @@ FaceFeature FaceFeature::deserialize(const std::string& data) {
 // DetectionObject
 std::vector<uint8_t> DetectionObject::serialize() const {
     std::string result;
-    int32_t x_n = htonl(x);
-    result += toBinary(x_n);
-    int32_t y_n = htonl(y);
-    result += toBinary(y_n);
-    int32_t width_n = htonl(width);
-    result += toBinary(width_n);
-    int32_t height_n = htonl(height);
-    result += toBinary(height_n);
-    uint32_t conf_n;
-    memcpy(&conf_n, &confidence, sizeof(float));
-    conf_n = htonl(conf_n);
-    result += toBinary(conf_n);
-    result += serializeString(label);
+
+    uint32_t x1_n;
+    memcpy(&x1_n, &x1, sizeof(float));
+    x1_n = htonl(x1_n);
+    result += toBinary(x1_n);
+
+    uint32_t y1_n;
+    memcpy(&y1_n, &y1, sizeof(float));
+    y1_n = htonl(y1_n);
+    result += toBinary(y1_n);
+
+    uint32_t x2_n;
+    memcpy(&x2_n, &x2, sizeof(float));
+    x2_n = htonl(x2_n);
+    result += toBinary(x2_n);
+
+    uint32_t y2_n;
+    memcpy(&y2_n, &y2, sizeof(float));
+    y2_n = htonl(y2_n);
+    result += toBinary(y2_n);
+
+    result += serializeString(text);
 
     return std::vector<uint8_t>(result.begin(), result.end());
 }
@@ -107,28 +133,30 @@ std::vector<uint8_t> DetectionObject::serialize() const {
 
 DetectionObject DetectionObject::deserialize(const uint8_t* data, size_t& offset) {
     DetectionObject obj;
-    const std::string buf(reinterpret_cast<const char*>(data), offset + sizeof(int32_t)*4 + sizeof(uint32_t) + 1024); // 预分配足够长度
-    size_t local_offset = 0;
+    // 1. 解析 x1
+    uint32_t x1_n = fromBinary<uint32_t>(data, offset);
+    x1_n = ntohl(x1_n);
+    memcpy(&obj.x1, &x1_n, sizeof(float));
 
-    // 基本类型（int）
-    int32_t x_n = fromBinary<int32_t>(buf, local_offset);
-    obj.x = ntohl(x_n);
-    int32_t y_n = fromBinary<int32_t>(buf, local_offset);
-    obj.y = ntohl(y_n);
-    int32_t width_n = fromBinary<int32_t>(buf, local_offset);
-    obj.width = ntohl(width_n);
-    int32_t height_n = fromBinary<int32_t>(buf, local_offset);
-    obj.height = ntohl(height_n);
+    // 2. 解析 y1
+    uint32_t y1_n = fromBinary<uint32_t>(data, offset);
+    y1_n = ntohl(y1_n);
+    memcpy(&obj.y1, &y1_n, sizeof(float));
 
-    // 浮点数（confidence）
-    uint32_t conf_n = fromBinary<uint32_t>(buf, local_offset);
-    conf_n = ntohl(conf_n);
-    memcpy(&obj.confidence, &conf_n, sizeof(float));
+    // 3. 解析 x2
+    uint32_t x2_n = fromBinary<uint32_t>(data, offset);
+    x2_n = ntohl(x2_n);
+    memcpy(&obj.x2, &x2_n, sizeof(float));
 
-    // 字符串
-    obj.label = deserializeString(buf, local_offset);
+    // 4. 解析 y2
+    uint32_t y2_n = fromBinary<uint32_t>(data, offset);
+    y2_n = ntohl(y2_n);
+    memcpy(&obj.y2, &y2_n, sizeof(float));
 
-    offset = local_offset;
+    // 5. 解析 text
+    // 使用基于指针的 deserializeString 重载
+    obj.text = deserializeString(data, offset);
+
     return obj;
 }
 
@@ -139,6 +167,9 @@ std::vector<uint8_t> RecognitionResult::serialize() const {
     int32_t frame_id_n = htonl(frame_id);
     result += toBinary(frame_id_n);
 
+    uint32_t inference_time_n = htonl(inference_time_ms);
+    result += toBinary(inference_time_n);
+    
     uint32_t obj_count_n = htonl(static_cast<uint32_t>(objects.size()));
     result += toBinary(obj_count_n);
 
@@ -156,16 +187,36 @@ RecognitionResult RecognitionResult::deserialize(const std::vector<uint8_t>& dat
     size_t offset = 0;
     const std::string buf(reinterpret_cast<const char*>(data.data()), data.size());
 
+    // frame_id
+    if (offset + sizeof(int32_t) > buf.size()) {
+        throw std::runtime_error("Insufficient data for frame_id");
+    }
     int32_t frame_id_n = fromBinary<int32_t>(buf, offset);
     result.frame_id = ntohl(frame_id_n);
+    offset += sizeof(int32_t);
 
+    // 反序列化推理时间
+    if (offset + sizeof(uint32_t) > buf.size()) {
+        throw std::runtime_error("Insufficient data for inference_time_ms");
+    }
+    uint32_t inference_time_n = fromBinary<uint32_t>(buf, offset);
+    result.inference_time_ms = ntohl(inference_time_n);
+    offset += sizeof(uint32_t);
+
+    if (offset + sizeof(uint32_t) > buf.size()) {
+        throw std::runtime_error("Insufficient data for obj_count");
+    }
     uint32_t obj_count_n = fromBinary<uint32_t>(buf, offset);
     uint32_t obj_count = ntohl(obj_count_n);
+    offset += sizeof(uint32_t);
 
-    // 逐个反序列化DetectionObject
     for (uint32_t i = 0; i < obj_count; ++i) {
         DetectionObject obj = DetectionObject::deserialize(data.data(), offset);
         result.objects.push_back(obj);
+    }
+
+    if (offset != buf.size()) {
+        throw std::runtime_error("Extra data in RecognitionResult (offset=" + std::to_string(offset) + ", total=" + std::to_string(buf.size()) + ")");
     }
 
     return result;

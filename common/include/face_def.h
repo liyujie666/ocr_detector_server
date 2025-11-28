@@ -6,7 +6,7 @@
 #include <sstream>
 #include <cstring>
 #include <arpa/inet.h>  // 字节序转换 htonl/ntohl
-
+#include <opencv2/opencv.hpp>
 #if defined(_WIN32)
 #include <winsock2.h>
 inline uint64_t htonll(uint64_t value) {
@@ -48,9 +48,20 @@ T fromBinary(const std::string& buf, size_t offset = 0) {
     memcpy(static_cast<void*>(&data), buf.data() + offset, sizeof(T));
     return data;
 }
-
+template<typename T>
+T fromBinary(const uint8_t* data, size_t& offset) {
+    if (data == nullptr) {
+        throw std::runtime_error("fromBinary: data pointer is null");
+    }
+    // 注意：这里不检查边界，因为调用方（如deserializeString）应该保证
+    T val;
+    memcpy(&val, data + offset, sizeof(T));
+    offset += sizeof(T);
+    return val;
+}
 std::string serializeString(const std::string& str); 
-std::string deserializeString(const std::string& data, size_t& offset);  
+std::string deserializeString(const std::string& data, size_t& offset); 
+std::string deserializeString(const uint8_t* data, size_t& offset); 
 std::string serializeFloatVector(const std::vector<float>& vec);  
 std::vector<float> deserializeFloatVector(const std::string& data, size_t& offset); 
 
@@ -126,12 +137,12 @@ struct FaceFeature {
 
 // ------------- 物体特征结构体 -------------
 struct DetectionObject{
-    int x;
-    int y;
-    int width;
-    int height;
-    std::string label;
-    float confidence;
+    float x1;
+    float y1;
+    float x2;
+    float y2;
+    std::string text;
+    // float confidence;
 
     std::vector<uint8_t> serialize() const;
     static DetectionObject deserialize(const uint8_t* data, size_t& offset);
@@ -141,6 +152,7 @@ struct DetectionObject{
 struct RecognitionResult {
     int frame_id; 
     std::vector<DetectionObject> objects; // 该帧的所有检测目标
+    uint32_t  inference_time_ms;
 
     std::vector<uint8_t> serialize() const;
     static RecognitionResult deserialize(const std::vector<uint8_t>& data);
@@ -163,3 +175,12 @@ struct NetMsg {
     static NetMsg unpack(const std::string& packed_data); 
 };
 
+struct BgrFrame{
+    int id;
+    cv::Mat data;
+};
+
+struct BgrPacket{
+    int id;
+    std::vector<uint8_t> data;
+};

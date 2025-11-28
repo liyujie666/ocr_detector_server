@@ -7,7 +7,8 @@ CameraCapture::CameraCapture(const std::string& dev_path, int width, int height,
         m_width(width), 
         m_height(height),
         m_cur_type(type),
-        m_is_running(false) 
+        m_is_running(false),
+        m_frame_id(0)
 {
 
 }
@@ -16,13 +17,17 @@ CameraCapture::~CameraCapture() {
     stop();
     LOG_INFO("CameraCapture 析构完成");
 }
-bool CameraCapture::init(std::shared_ptr<AsyncQueue<cv::Mat>> bgr_queue,std::shared_ptr<AsyncQueue<std::vector<uint8_t>>> nv12_queue){
-    if (!bgr_queue || !nv12_queue) {
+bool CameraCapture::init(std::shared_ptr<AsyncQueue<BgrFrame>> encode_bgr_queue,
+            std::shared_ptr<AsyncQueue<BgrFrame>> ocr_bgr_queue,
+            std::shared_ptr<AsyncQueue<std::vector<uint8_t>>> nv12_queue)
+{
+    if (!encode_bgr_queue || !ocr_bgr_queue || !nv12_queue) {
         LOG_ERROR("CameraCapture 初始化失败：队列指针为空");
         return false;
     }
 
-    m_bgr_queue = bgr_queue;
+    m_encode_bgr_queue = encode_bgr_queue;
+    m_ocr_bgr_queue = ocr_bgr_queue;
     m_nv12_queue = nv12_queue;
 
     if(m_cur_type == CameraType::V4L2){
@@ -33,23 +38,22 @@ bool CameraCapture::init(std::shared_ptr<AsyncQueue<cv::Mat>> bgr_queue,std::sha
     }
     return false;
 }
-// bool CameraCapture::captureFrame(cv::Mat& frame_bgr,std::vector<uint8_t>& frame_nv12){
-//     if(m_v4l2_capture){
-//         return m_v4l2_capture->captureFrame(frame_bgr,frame_nv12);
-//     }
-//     return false;
-// }
 
 void CameraCapture::captureFrame(){
-    cv::Mat frame_bgr;
+    BgrFrame bgrFrame;
     std::vector<uint8_t> frame_nv12;
     
     while(m_is_running.load(std::memory_order_acquire)){
-        bool ok = m_v4l2_capture->captureFrame(frame_bgr,frame_nv12);
+        bool ok = m_v4l2_capture->captureFrame(bgrFrame.data,frame_nv12);
         if(ok){
-            if(!frame_bgr.empty()) m_bgr_queue->push(std::move(frame_bgr));
+            
+            bgrFrame.id = m_frame_id;
+            if(!bgrFrame.data.empty()) m_encode_bgr_queue->push(std::move(bgrFrame));
+            // TODO m_ocr_bgr_queue
+
             if(!frame_nv12.empty())m_nv12_queue->push(std::move(frame_nv12));
-        }  // std::this_thread::sleep_for(std::chrono::milliseconds(m_interval_ms));
+            m_frame_id++;
+        }  
     }
     LOG_INFO("CameraCapture 生产线程退出");
 }

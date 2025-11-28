@@ -18,7 +18,9 @@ class CameraCapture : public CaptureBase {
 public:
     CameraCapture(const std::string& dev_path, int width, int height,CameraType type);
     ~CameraCapture() override;
-    bool init(std::shared_ptr<AsyncQueue<cv::Mat>> bgr_queue,std::shared_ptr<AsyncQueue<std::vector<uint8_t>>> nv12_queue) override;
+    bool init(std::shared_ptr<AsyncQueue<BgrFrame>> encode_bgr_queue,
+            std::shared_ptr<AsyncQueue<BgrFrame>> ocr_bgr_queue,
+            std::shared_ptr<AsyncQueue<std::vector<uint8_t>>> nv12_queue);
     // bool captureFrame(cv::Mat& frame_bgr,std::vector<uint8_t>& frame_nv12) override;
     void captureFrame();
     bool start() override;
@@ -31,9 +33,11 @@ private:
     int m_height;
     std::thread m_capture_thread;
     CameraType m_cur_type;
-    std::shared_ptr<AsyncQueue<cv::Mat>> m_bgr_queue;
+    std::shared_ptr<AsyncQueue<BgrFrame>> m_encode_bgr_queue;
+    std::shared_ptr<AsyncQueue<BgrFrame>> m_ocr_bgr_queue;
     std::shared_ptr<AsyncQueue<std::vector<uint8_t>>> m_nv12_queue;
     std::unique_ptr<V4L2Capture> m_v4l2_capture;
     std::atomic<bool> m_is_running;  
     std::mutex m_thread_mutex; 
+    std::atomic<int> m_frame_id;
 };
