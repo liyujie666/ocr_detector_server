@@ -4,8 +4,8 @@
 #include "face_def.h"
 
 // ZMQ 通信配置
-const std::string SERVER_REP_ADDR = "tcp://192.168.23.117:5555";  // 注册服务端口(REQ/RES)
-const std::string SERVER_PUB_ADDR = "tcp://192.168.23.117:5556";       // 视频+识别结果发布端口(PUB/SUB)
+const std::string SERVER_REP_ADDR = "tcp://192.168.23.123:5558";  // 注册服务端口(REQ/RES)
+const std::string SERVER_PUB_ADDR = "tcp://192.168.23.123:5559";       // 视频+识别结果发布端口(PUB/SUB)
 const int ZMQ_RECV_TIMEOUT = 5000;
 const int ZMQ_SEND_TIMEOUT = 1000;
 class ZMQHelper{

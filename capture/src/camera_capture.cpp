@@ -32,10 +32,12 @@ bool CameraCapture::init(std::shared_ptr<AsyncQueue<BgrFrame>> encode_bgr_queue,
 
     if(m_cur_type == CameraType::V4L2){
         m_v4l2_capture = std::make_unique<V4L2Capture>(m_dev_path,m_width,m_height);
-    } 
-    if(m_v4l2_capture){
         return m_v4l2_capture->init();
+    }else if(m_cur_type == CameraType::OPENCV){
+        m_cv_capture = std::make_unique<CVCapture>(m_dev_path,m_width,m_height);
+        return m_cv_capture->init();
     }
+
     return false;
 }
 
@@ -48,7 +50,11 @@ void CameraCapture::captureFrame(){
         if(ok){
             
             bgrFrame.id = m_frame_id;
-            if(!bgrFrame.data.empty()) m_encode_bgr_queue->push(std::move(bgrFrame));
+            if(!bgrFrame.data.empty()) {
+                //ocrFrame = bgrFrame;
+                //m_encode_bgr_queue->push(std::move(bgrFrame));
+                m_ocr_bgr_queue->push(std::move(bgrFrame));
+            }
             // TODO m_ocr_bgr_queue
 
             if(!frame_nv12.empty())m_nv12_queue->push(std::move(frame_nv12));
@@ -60,7 +66,7 @@ void CameraCapture::captureFrame(){
 
 bool CameraCapture::start(){
     std::lock_guard<std::mutex> locker(m_thread_mutex);
-    if(m_is_running.load() || !m_v4l2_capture) return false;
+    if(m_is_running.load()) return false;
     m_is_running.store(true);
     m_capture_thread = std::thread(&CameraCapture::captureFrame,this);
     return true;
@@ -73,12 +79,14 @@ void CameraCapture::stop(){
     if (m_capture_thread.joinable()) {
         m_capture_thread.join();
     }
-    m_v4l2_capture->close();
+    if(m_v4l2_capture) m_v4l2_capture->close();
+    if(m_cv_capture) m_cv_capture->close();
 }
 
 void CameraCapture::reset(){
     stop();
-    m_v4l2_capture.reset();
+    if(m_v4l2_capture) m_v4l2_capture.reset();
+    if(m_cv_capture) m_cv_capture.reset();
     m_dev_path.clear();
     m_width = 0;
     m_height = 0;

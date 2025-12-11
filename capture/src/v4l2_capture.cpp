@@ -43,7 +43,7 @@ bool V4L2Capture::init() {
     fmt.type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
     fmt.fmt.pix_mp.width = m_width;
     fmt.fmt.pix_mp.height = m_height;
-    fmt.fmt.pix_mp.pixelformat = m_pixel_format;
+    fmt.fmt.pix_mp.pixelformat = V4L2_PIX_FMT_NV12;
     fmt.fmt.pix_mp.num_planes = 2;
 
     if(ioctl(m_fd,VIDIOC_S_FMT,&fmt) < 0){

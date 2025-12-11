@@ -1,187 +1,167 @@
 #include "ocr_detector.h"
 #include "logger.h"
-#include "numpy/arrayobject.h"
-OcrDetector::OcrDetector(const std::string& script_path,const std::string& model_path):
-    m_script_path(script_path),
-    m_model_path(model_path),
-    m_is_initialized(false),
-    m_ocr_model(nullptr),
-    m_init_ocr_func(nullptr),
-    m_run_ocr_func(nullptr)
+#include <chrono>
+#include <algorithm>
+
+#define INDENT "    "
+#define THRESHOLD 0.3                                // pixel score threshold
+#define BOX_THRESHOLD 0.6                            // box score threshold
+#define USE_DILATION false                           // whether to do dilation, true or false
+#define DB_SCORE_MODE "slow"                         // slow or fast. slow for polygon mask; fast for rectangle mask
+#define DB_BOX_TYPE "poly"                           // poly or quad. poly for returning polygon box; quad for returning rectangle box
+#define DB_UNCLIP_RATIO 1.5                          // unclip ratio for poly type
+
+
+// 配置参数
+const float DEFAULT_CONF_THRES = 0.5f;
+const float DEFAULT_IOU_THRES = 0.5f;
+const int INPUT_WIDTH = 640;
+const int INPUT_HEIGHT = 640;
+
+// 构造函数（移除脚本路径参数）
+OcrDetector::OcrDetector(const std::string& det_model_path,const std::string& rec_model_path):
+    m_det_model_path(det_model_path),
+    m_rec_model_path(rec_model_path),
+    m_is_initialized(false)
 {
     
 }
+
+// 析构函数（释放RKNN资源）
 OcrDetector::~OcrDetector(){
-    Py_XDECREF(m_init_ocr_func);
-    Py_XDECREF(m_run_ocr_func);
-    Py_XDECREF(m_ocr_model);
-    if(Py_IsInitialized()){
-        Py_Finalize();
+    int ret = release_ppocr_model(&rknn_app_ctx.det_context);
+    if(ret != 0){
+        LOG_WARN("release_ppocr_model det_context failed!");
     }
+
+    ret = release_ppocr_model(&rknn_app_ctx.rec_context);
+    if(ret != 0){
+        LOG_WARN("release_ppocr_model rec_context failed!");
+    }
+
+    // if (m_src_image.virt_addr != NULL) {
+    //     free(m_src_image.virt_addr);
+    // }
+
+    m_is_initialized = false;
 }
 
-bool OcrDetector::init(){
-    PyGILState_STATE gstate;
-    try
-    {
-        gstate = PyGILState_Ensure();
-        // 初始化numpy
-        import_array();
-        
-        // 添加Python脚本路径到sys.path
-        PyObject* sys_module = PyImport_ImportModule("sys");
-        PyObject* sys_path = PyObject_GetAttrString(sys_module,"path");
-        PyList_Append(sys_path, PyUnicode_FromString("/usr/lib/python3/dist-packages"));
-        PyList_Append(sys_path,PyUnicode_FromString(m_script_path.c_str()));
-        Py_DECREF(sys_path);
-        Py_DECREF(sys_module);
 
-        // 导入OCR脚本模块
-        m_ocr_model = PyImport_ImportModule("rknn_ocr_infer");
-        if(!m_ocr_model){
-            PyErr_Print();
-            PyGILState_Release(gstate); 
-            LOG_ERROR("导入rknn_ocr_infer.py失败");
-            return false;
-        }
 
-        // 获取init_ocr函数
-        m_init_ocr_func = PyObject_GetAttrString(m_ocr_model,"init_ocr");
-        if(!m_init_ocr_func || !PyCallable_Check(m_init_ocr_func)){
-            PyErr_Print();
-            PyGILState_Release(gstate); 
-            LOG_ERROR("获取init_ocr函数失败");
-            return false;
-        }
-
-        // 调用init_ocr加载模型
-        PyObject* args = PyTuple_New(1);
-        PyTuple_SetItem(args,0,PyUnicode_FromString(m_model_path.c_str()));
-        PyObject* ret = PyObject_CallObject(m_init_ocr_func,args);
-        Py_DECREF(args);
-
-        if(!ret || ret == Py_False){
-            PyErr_Print();
-            PyGILState_Release(gstate); 
-            LOG_ERROR("RKNN模型加载失败");
-            return false;
-        }
-        Py_DECREF(ret);
-
-        // 获取run_ocr函数
-        m_run_ocr_func = PyObject_GetAttrString(m_ocr_model,"run_ocr");
-        if(!m_run_ocr_func || !PyCallable_Check(m_run_ocr_func)){
-            PyErr_Print();
-            PyGILState_Release(gstate); 
-            LOG_ERROR("获取run_ocr函数失败");
-            return false;
-        }
-
-        m_is_initialized = true;
-
-        PyGILState_Release(gstate); 
-        return true;
-    }
-    catch(const std::exception& e)
-    {
-        if (PyGILState_Check()) {
-            PyGILState_Release(gstate);
-        } 
-        std::cerr << "初始化失败：" << e.what() << std::endl;
-        PyErr_Print(); // 打印Python侧错误信息
+// 初始化RKNN模型
+bool OcrDetector::init() {
+  
+    int ret;
+    memset(&rknn_app_ctx, 0, sizeof(ppocr_system_app_context));
+    memset(&m_results, 0, sizeof(ppocr_text_recog_array_result_t));
+    //初始化文本检测模型
+    ret = init_ppocr_model(m_det_model_path.c_str(),&rknn_app_ctx.det_context);
+    if(ret != 0){
+        LOG_ERROR("文件检测模型初始化失败：%s",m_det_model_path);
         return false;
     }
-    
-    
+
+        //初始化文本识别模型
+    ret = init_ppocr_model(m_rec_model_path.c_str(),&rknn_app_ctx.rec_context);
+    if(ret != 0){
+        LOG_ERROR("文件识别模型初始化失败：%s",m_rec_model_path);
+        return false;
+    }
+
+    memset(&m_src_image, 0, sizeof(image_buffer_t));
+    m_params.threshold = THRESHOLD;
+    m_params.box_threshold = BOX_THRESHOLD;
+    m_params.use_dilate = USE_DILATION;
+    m_params.db_score_mode = DB_SCORE_MODE;
+    m_params.db_box_type = DB_BOX_TYPE;
+    m_params.db_unclip_ratio = DB_UNCLIP_RATIO;
+    const unsigned char blue[] = {0, 0, 255};
+
+    m_is_initialized = true;
+    LOG_INFO("RKNN模型初始化成功");
+    return true;
+   
 }
 
-std::vector<DetectionObject> OcrDetector::detect(const cv::Mat& bgr_mat,uint32_t& infer_time){
-    PyGILState_STATE gstate = PyGILState_Ensure();
+// 推理函数
+std::vector<DetectionObject> OcrDetector::detect(const cv::Mat& bgr_mat, uint32_t& infer_time) {
     std::vector<DetectionObject> results;
-    std::vector<float> pointsVec4;
-    if(!m_is_initialized){
+    if (!m_is_initialized) {
+        LOG_ERROR("OCR未初始化，请先调用init()");
         throw std::runtime_error("OCR未初始化，请先调用init()");
     }
 
     if (bgr_mat.empty() || bgr_mat.type() != CV_8UC3) {
+        LOG_ERROR("输入图像必须是BGR格式的CV_8UC3类型");
         throw std::runtime_error("输入图像必须是BGR格式的CV_8UC3类型");
     }
+
     
-    try {
+    // cv::cvtColor(bgr_mat, bgr_mat, cv::COLOR_BGR2RGB);
+    memset(&m_src_image, 0, sizeof(m_src_image));
+    memset(&m_results, 0, sizeof(m_results));
+    // 填充输入图像数据
+    //cv::rotate(bgr_mat, bgr_mat, cv::ROTATE_90_COUNTERCLOCKWISE);
+    m_src_image.height = bgr_mat.rows;
+    m_src_image.width = bgr_mat.cols;
+    m_src_image.width_stride = bgr_mat.step[0];
+    m_src_image.virt_addr = bgr_mat.data;
+    m_src_image.format = IMAGE_FORMAT_RGB888;
+    m_src_image.size = bgr_mat.total() * bgr_mat.elemSize();
 
-        // cv::Mat转换为numpy数组
-        // 维度：[高度, 宽度, 通道数]，数据类型：uint8
-        npy_intp dims[3] = {bgr_mat.rows, bgr_mat.cols, bgr_mat.channels()};
-        PyObject* numpy_array = PyArray_SimpleNewFromData(
-            3,                 
-            dims,               
-            NPY_UINT8,         
-            bgr_mat.data           
-        );
-
-        if (!numpy_array) {
-            throw std::runtime_error("cv::Mat转numpy数组失败");
-        }
-
-        // 构造run_ocr函数参数
-        PyObject* args = PyTuple_New(1);
-        PyTuple_SetItem(args, 0, numpy_array);  
-
-        auto start = std::chrono::high_resolution_clock::now();
-        // 调用run_ocr函数
-        PyObject* ret = PyObject_CallObject(m_run_ocr_func, args);
-        auto end = std::chrono::high_resolution_clock::now();
-        Py_DECREF(args);  
-        infer_time = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
-        LOG_INFO("run_ocr模型推理耗时：%.2f ms", infer_time / 1.0);
-        if (!ret) {
-            throw std::runtime_error("调用run_ocr失败");
-        }
-
-        // 解析返回结果
-        if (PyList_Check(ret)) {
-            int count = PyList_Size(ret);
-            LOG_INFO("本次OCR检测到 %d 个结果", count); 
-            for (int i = 0; i < count; ++i) {
-                PyObject* item = PyList_GetItem(ret, i);
-                if (PyDict_Check(item)) {
-                    DetectionObject res;
-                    // 提取文本
-                    PyObject* text_obj = PyDict_GetItemString(item, "text");
-                    if (text_obj) {
-                        res.text = PyUnicode_AsUTF8(text_obj);
-                    }
-                    // 提取检测框
-                    pointsVec4.clear();
-                    PyObject* box_obj = PyDict_GetItemString(item, "box");
-                    if (box_obj && PyList_Check(box_obj)) {
-                        for (int j = 0; j < PyList_Size(box_obj); ++j) {
-                            PyObject* num_obj = PyList_GetItem(box_obj, j);
-                            pointsVec4.push_back(PyFloat_AsDouble(num_obj));
-                        }
-                    }
-
-                    res.x1 = pointsVec4[0];
-                    res.y1 = pointsVec4[1];
-                    res.x2 = pointsVec4[2];
-                    res.y2 = pointsVec4[3];
-
-                    results.push_back(res);
-                    // LOG_INFO(
-                    //     "结果[%d]：文本='%s' | 坐标(x1,y1,x2,y2)=(%.2f, %.2f, %.2f, %.2f)",
-                    //     i, res.text.c_str(), res.x1, res.y1, res.x2, res.y2
-                    // );
-                }
-            }
-        }
-        Py_DECREF(ret);
-
-    } catch (const std::exception& e) {
-        std::cerr << "识别失败：" << e.what() << std::endl;
-        PyGILState_Release(gstate); 
-        PyErr_Print();
+    int ret = inference_ppocr_system_model(&rknn_app_ctx, &m_src_image, &m_params, &m_results);
+    if(ret != 0){
+        LOG_ERROR("当前帧检测失败");
+        return results;
     }
-    PyGILState_Release(gstate); 
-    return results;
+    LOG_INFO("m_results.count: %d",m_results.count);
+    for (int i = 0; i < m_results.count; ++i) {
+        const ppocr_text_recog_result_t& text_result = m_results.text_result[i];
+        const rknn_quad_t& quad_box = text_result.box;
+        const ppocr_rec_result& rec_result = text_result.text;
 
+        // 4.1 计算四边形的最小外接矩形（转换为DetectionObject的矩形框）
+        float x1 = std::min({
+            static_cast<float>(quad_box.left_top.x),
+            static_cast<float>(quad_box.right_top.x),
+            static_cast<float>(quad_box.left_bottom.x),
+            static_cast<float>(quad_box.right_bottom.x)
+        });
+        float y1 = std::min({
+            static_cast<float>(quad_box.left_top.y),
+            static_cast<float>(quad_box.right_top.y),
+            static_cast<float>(quad_box.left_bottom.y),
+            static_cast<float>(quad_box.right_bottom.y)
+        });
+        float x2 = std::max({
+            static_cast<float>(quad_box.left_top.x),
+            static_cast<float>(quad_box.right_top.x),
+            static_cast<float>(quad_box.left_bottom.x),
+            static_cast<float>(quad_box.right_bottom.x)
+        });
+        float y2 = std::max({
+            static_cast<float>(quad_box.left_top.y),
+            static_cast<float>(quad_box.right_top.y),
+            static_cast<float>(quad_box.left_bottom.y),
+            static_cast<float>(quad_box.right_bottom.y)
+        });
+
+        // 4.2 创建DetectionObject并填充数据
+        DetectionObject obj;
+        obj.x1 = x1;
+        obj.y1 = y1;
+        obj.x2 = x2;
+        obj.y2 = y2;
+        obj.text = std::string(rec_result.str, rec_result.str_size);  // 使用str_size确保只复制有效文本
+        std::cout << "DetectionObject: "
+          << "x1=" << obj.x1 << ' '
+          << "y1=" << obj.y1 << ' '
+          << "x2=" << obj.x2 << ' '
+          << "y2=" << obj.y2 << ' '
+          << "text=\"" << obj.text << std::endl;
+        // 4.3 添加到结果向量
+        results.push_back(obj);
+    }
+
+    return results;
 }

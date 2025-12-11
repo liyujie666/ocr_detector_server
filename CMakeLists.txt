@@ -10,6 +10,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(PYTHON_INCLUDE_DIR "/home/liyujie/lubancat/arm_python_3.10.12/include/python3.10")
 set(PYTHON_LIBRARY "/home/liyujie/lubancat/arm_python_3.10.12/lib/libpython3.10.so")
 
+#RKNN SDK
+set(RKNN_SDK_PATH /home/liyujie/lubancat/rknn_sdk)
 
 # Qt
 set(Qt5_DIR /home/liyujie/lubancat/qt_install/qt-everywhere-src-5.15.17/ext/lib/cmake/Qt5)
@@ -46,9 +48,13 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/dectector/include
     /home/liyujie/lubancat/opencv_install/include
     /home/liyujie/lubancat/zmq_install/include
-    /home/liyujie/lubancat/ffmpeg_include/include
+    /home/liyujie/lubancat/ffmpeg_install/include
+    /home/liyujie/lubancat/stb_image/include
+    /home/liyujie/lubancat/jpeg_turbo/include
+    /home/liyujie/lubancat/librga/include
     ${PYTHON_INCLUDE_DIR}
     /home/liyujie/lubancat/arm_python_3.10.12/include/numpy
+    ${RKNN_SDK_PATH}/include
 )
 
 target_link_directories(${PROJECT_NAME} PRIVATE
@@ -56,7 +62,10 @@ target_link_directories(${PROJECT_NAME} PRIVATE
     /home/liyujie/lubancat/zmq_install/lib
     /home/liyujie/lubancat/ffmpeg_install/lib
     /home/liyujie/lubancat/arm_python_3.10.12/config/config-3.10-aarch64-linux-gnu
-    /home/liyujie/lubancat/arm_python_3.10.12/lib 
+    /home/liyujie/lubancat/arm_python_3.10.12/lib
+    /home/liyujie/lubancat/jpeg_turbo/lib 
+    /home/liyujie/lubancat/librga/lib 
+    ${RKNN_SDK_PATH}/lib
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
@@ -78,6 +87,9 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     dl
     rt
     v4l2
+    rknnrt
+    turbojpeg
+    rga
 )
 
 target_link_options(${PROJECT_NAME} PRIVATE

@@ -34,6 +34,10 @@ private:
     std::mutex m_mutex;
 
     const std::string SCRIPT_PATH = "/home/cat/ocr";
-    const std::string MODEL_PATH = "/home/cat/ocr/best_1014.rknn";
+    const std::string MODEL_PATH = "/root/MyProjects/model/best_1014.rknn";
+    const std::string DET_MODEL_PATH = "/root/MyProjects/model/ppocrv4_det.rknn";
+    const std::string REC_MODEL_PATH = "/root/MyProjects/model/ppocrv4_rec.rknn";
+    std::vector<DetectionObject> m_res_640x640;
+
 
 };

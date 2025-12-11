@@ -3,7 +3,7 @@
 #include <cstring>
 
 FFmpegCodec::FFmpegCodec(){
-    av_log_set_level(AV_LOG_ERROR);
+    av_log_set_level(AV_LOG_DEBUG);
 }
 FFmpegCodec::~FFmpegCodec(){
     releaseEncoder();
@@ -11,7 +11,8 @@ FFmpegCodec::~FFmpegCodec(){
 }
 
 bool FFmpegCodec::initEncoder(const CodecParams& codecParams){
-    
+    std::lock_guard<std::mutex> locker(m_encode_mutex);
+    LOG_DEBUG("");
     if(m_is_enc_inited){
         LOG_ERROR("编码器已初始化");
         return false;
@@ -42,26 +43,28 @@ bool FFmpegCodec::initEncoder(const CodecParams& codecParams){
     // 设置编码器参数
     m_encode_ctx->width = m_codec_params.width;
     m_encode_ctx->height = m_codec_params.height;
-    m_encode_ctx->pix_fmt = AV_PIX_FMT_NV12;
+    m_encode_ctx->pix_fmt = AV_PIX_FMT_YUV420P;
     m_encode_ctx->bit_rate = m_codec_params.bitrate * 1000;
     m_encode_ctx->framerate = {m_codec_params.fps,1};
     m_encode_ctx->time_base = {1,m_codec_params.fps};
+    m_encode_ctx->gop_size = 120;
     m_encode_ctx->max_b_frames = 0;
+    m_encode_ctx->codec_type = AVMEDIA_TYPE_VIDEO;
 
     // 设置编码选项
-    av_opt_set(m_encode_ctx->priv_data, "preset", "fast", 0); // fast/medium/slow
-    av_opt_set(m_encode_ctx->priv_data, "tune", "zerolatency", 0); 
-    if (m_codec_params.codec_type == CodecType::H264) {
-        av_opt_set(m_encode_ctx->priv_data, "profile", "baseline", 0); 
-    } else {
-        av_opt_set(m_encode_ctx->priv_data, "profile", "main", 0); 
-    }
+    // av_opt_set(m_encode_ctx->priv_data, "preset", "fast", 0); // fast/medium/slow
+    // av_opt_set(m_encode_ctx->priv_data, "tune", "zerolatency", 0); 
+    // if (m_codec_params.codec_type == CodecType::H264) {
+    //     av_opt_set(m_encode_ctx->priv_data, "profile", "baseline", 0); 
+    // } else {
+    //     av_opt_set(m_encode_ctx->priv_data, "profile", "main", 0); 
+    // }
 
-    // 硬件加速
-    if(!initHWAccel()){
-        LOG_WARN("硬件加速失败，使用软件编码");
-        m_codec_params.hw_enable = false;
-    }
+    // // 硬件加速
+    // if(!initHWAccel()){
+    //     LOG_WARN("硬件加速失败，使用软件编码");
+    //     m_codec_params.hw_enable = false;
+    // }
 
     // 打开编码器
     int ret = avcodec_open2(m_encode_ctx,m_encoder,nullptr);

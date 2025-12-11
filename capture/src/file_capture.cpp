@@ -137,7 +137,6 @@ void FileCapture::captureFrame(){
             m_encode_bgr_queue->push(std::move(bgrFrameEncode));
             m_ocr_bgr_queue->push(std::move(bgrFrameOcr));
             m_frame_id++;
-            //std::cout << "m_frame_id : " << m_frame_id << std::endl;
 
             auto frame_end = std::chrono::steady_clock::now();
             auto frame_duration = std::chrono::duration_cast<std::chrono::milliseconds>(frame_end - frame_start).count();

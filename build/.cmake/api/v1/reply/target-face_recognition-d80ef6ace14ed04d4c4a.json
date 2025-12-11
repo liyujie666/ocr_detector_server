@@ -36,13 +36,13 @@
 			{
 				"command" : 0,
 				"file" : 0,
-				"line" : 26,
+				"line" : 28,
 				"parent" : 0
 			},
 			{
 				"command" : 1,
 				"file" : 0,
-				"line" : 89,
+				"line" : 101,
 				"parent" : 0
 			},
 			{
@@ -74,19 +74,19 @@
 			{
 				"command" : 5,
 				"file" : 0,
-				"line" : 83,
+				"line" : 95,
 				"parent" : 0
 			},
 			{
 				"command" : 6,
 				"file" : 0,
-				"line" : 54,
+				"line" : 60,
 				"parent" : 0
 			},
 			{
 				"command" : 7,
 				"file" : 0,
-				"line" : 62,
+				"line" : 71,
 				"parent" : 0
 			},
 			{
@@ -104,13 +104,13 @@
 			{
 				"command" : 9,
 				"file" : 0,
-				"line" : 41,
+				"line" : 43,
 				"parent" : 0
 			},
 			{
 				"command" : 10,
 				"file" : 0,
-				"line" : 39,
+				"line" : 41,
 				"parent" : 0
 			}
 		]
@@ -190,7 +190,19 @@
 				},
 				{
 					"backtrace" : 13,
-					"path" : "/home/liyujie/lubancat/ffmpeg_include/include"
+					"path" : "/home/liyujie/lubancat/ffmpeg_install/include"
+				},
+				{
+					"backtrace" : 13,
+					"path" : "/home/liyujie/lubancat/stb_image/include"
+				},
+				{
+					"backtrace" : 13,
+					"path" : "/home/liyujie/lubancat/jpeg_turbo/include"
+				},
+				{
+					"backtrace" : 13,
+					"path" : "/home/liyujie/lubancat/librga/include"
 				},
 				{
 					"backtrace" : 13,
@@ -199,6 +211,10 @@
 				{
 					"backtrace" : 13,
 					"path" : "/home/liyujie/lubancat/arm_python_3.10.12/include/numpy"
+				},
+				{
+					"backtrace" : 13,
+					"path" : "/home/liyujie/lubancat/rknn_sdk/include"
 				},
 				{
 					"backtrace" : 13,
@@ -251,7 +267,13 @@
 				11,
 				12,
 				13,
-				14
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				20
 			],
 			"sysroot" : 
 			{
@@ -342,7 +364,22 @@
 				"role" : "libraryPath"
 			},
 			{
-				"fragment" : "-Wl,-rpath,/home/liyujie/lubancat/opencv_install/lib:/home/liyujie/lubancat/zmq_install/lib:/home/liyujie/lubancat/ffmpeg_install/lib:/home/liyujie/lubancat/arm_python_3.10.12/config/config-3.10-aarch64-linux-gnu:/home/liyujie/lubancat/arm_python_3.10.12/lib:/home/liyujie/lubancat/qt_install/qt-everywhere-src-5.15.17/ext/lib:",
+				"backtrace" : 9,
+				"fragment" : "-L/home/liyujie/lubancat/jpeg_turbo/lib",
+				"role" : "libraryPath"
+			},
+			{
+				"backtrace" : 9,
+				"fragment" : "-L/home/liyujie/lubancat/librga/lib",
+				"role" : "libraryPath"
+			},
+			{
+				"backtrace" : 9,
+				"fragment" : "-L/home/liyujie/lubancat/rknn_sdk/lib",
+				"role" : "libraryPath"
+			},
+			{
+				"fragment" : "-Wl,-rpath,/home/liyujie/lubancat/opencv_install/lib:/home/liyujie/lubancat/zmq_install/lib:/home/liyujie/lubancat/ffmpeg_install/lib:/home/liyujie/lubancat/arm_python_3.10.12/config/config-3.10-aarch64-linux-gnu:/home/liyujie/lubancat/arm_python_3.10.12/lib:/home/liyujie/lubancat/jpeg_turbo/lib:/home/liyujie/lubancat/librga/lib:/home/liyujie/lubancat/rknn_sdk/lib:/home/liyujie/lubancat/qt_install/qt-everywhere-src-5.15.17/ext/lib:",
 				"role" : "libraries"
 			},
 			{
@@ -421,6 +458,21 @@
 				"role" : "libraries"
 			},
 			{
+				"backtrace" : 10,
+				"fragment" : "-lrknnrt",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "-lturbojpeg",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "-lrga",
+				"role" : "libraries"
+			},
+			{
 				"fragment" : "/home/liyujie/lubancat/opencv_install/lib/libopencv_videoio.so.3.4.5",
 				"role" : "libraries"
 			},
@@ -472,7 +524,13 @@
 				11,
 				12,
 				13,
-				14
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				20
 			]
 		}
 	],
@@ -482,6 +540,12 @@
 			"backtrace" : 14,
 			"compileGroupIndex" : 0,
 			"path" : "capture/src/camera_capture.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
+			"path" : "capture/src/cv_capture.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
@@ -529,7 +593,37 @@
 		{
 			"backtrace" : 14,
 			"compileGroupIndex" : 0,
+			"path" : "dectector/src/clipper.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
+			"path" : "dectector/src/file_utils.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
+			"path" : "dectector/src/image_utils.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
 			"path" : "dectector/src/ocr_detector.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
+			"path" : "dectector/src/postprocess.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 14,
+			"compileGroupIndex" : 0,
+			"path" : "dectector/src/ppocr_system.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{

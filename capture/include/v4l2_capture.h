@@ -8,7 +8,7 @@
 
 class V4L2Capture{
 public:
-    V4L2Capture(const std::string& dev_node = "/dev/video11",
+    V4L2Capture(const std::string& dev_node = "/dev/video31",
                 int width = 1920,
                 int height = 1080,
                 int buffer_count = 4,

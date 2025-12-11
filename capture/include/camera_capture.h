@@ -1,6 +1,7 @@
 #pragma once
 #include "capture_base.h"
 #include "v4l2_capture.h"
+#include "cv_capture.h"
 #include <string>
 #include <vector>
 #include <mutex>
@@ -11,6 +12,7 @@
 
 enum CameraType{
     NONE = 0,
+    OPENCV,
     V4L2
 };
 
@@ -37,6 +39,7 @@ private:
     std::shared_ptr<AsyncQueue<BgrFrame>> m_ocr_bgr_queue;
     std::shared_ptr<AsyncQueue<std::vector<uint8_t>>> m_nv12_queue;
     std::unique_ptr<V4L2Capture> m_v4l2_capture;
+    std::unique_ptr<CVCapture> m_cv_capture;
     std::atomic<bool> m_is_running;  
     std::mutex m_thread_mutex; 
     std::atomic<int> m_frame_id;
