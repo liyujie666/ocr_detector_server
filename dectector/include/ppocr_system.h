@@ -4,6 +4,7 @@
 #include "rknn_api.h"
 #include "common.h"
 #include <string>
+#include <opencv2/opencv.hpp>
 
 #define MODEL_OUT_CHANNEL 6625
 #define TEXT_SCORE 0.5
@@ -72,7 +73,12 @@ typedef struct ppocr_text_recog_array_result_t
     int count;
 } ppocr_text_recog_array_result_t;
 
+bool CompareBox(const std::array<int, 8>& result1, const std::array<int, 8>& result2);
+void SortBoxes(std::vector<std::array<int, 8>>* boxes);
+cv::Mat GetRotateCropImage(const cv::Mat& srcimage, const std::array<int, 8>& box);
+
 int init_ppocr_model(const char* model_path, rknn_app_context_t* app_ctx);
+int init_ppocr_model(const char* model_path, rknn_app_context_t* app_ctx,rknn_context* ctx_in, bool copy_weight);
 
 int release_ppocr_model(rknn_app_context_t* app_ctx);
 

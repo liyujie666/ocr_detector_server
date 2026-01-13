@@ -6,7 +6,7 @@ DetectThread::DetectThread():
     m_is_running(false),
     m_is_initialized(false)
 {
-    m_ocr_dectector = std::make_unique<OcrDetector>(DET_MODEL_PATH,REC_MODEL_PATH);
+    m_ocr_dectector = std::make_unique<OcrDetector>(DET_MODEL_PATH,REC_MODEL_PATH,3);
     
     m_res_640x640 = {
         {298, 1, 379, 115, "X"},

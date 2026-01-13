@@ -3,35 +3,46 @@
 #include <string.h>
 #include <math.h>
 #include <vector>
+#include <mutex>
 #include <numeric>
-#include "opencv2/opencv.hpp"
 #include "ppocr_system.h"
 #include "common.h"
 #include "file_utils.h"
 #include "image_utils.h"
 
 
-// 单帧时间统计结构体（包含det、rec各阶段及总时间）
-typedef struct {
-    // 检测模型(det)各阶段时间(ms)
-    long long det_pre;    // 预处理
-    long long det_infer;  // 推理
-    long long det_post;   // 后处理
+// // 单帧时间统计结构体
+// typedef struct {
+//     // 检测模型(det)
+//     long long det_pre;    
+//     long long det_infer;  
+//     long long det_post;   
 
-    // 识别模型(rec)各阶段总时间(ms)（一帧可能有多个检测框，累计总和）
-    long long rec_pre_total;    // 预处理总和
-    long long rec_infer_total;  // 推理总和
-    long long rec_post_total;   // 后处理总和
+//     // 识别模型(rec)（一累计总和）
+//     long long rec_pre_total;  
+//     long long rec_infer_total; 
+//     long long rec_post_total;  
 
-    // 单帧总时间(ms)
-    long long total;
-} FrameTimeStats;
+//     // 单帧总时间(ms)
+//     long long total;
+// } FrameTimeStats;
 
-// 全局缓冲区（存储最近10帧的统计数据）
-static std::vector<FrameTimeStats> g_frame_stats_buffer;
-// 当前已统计的帧数
-static int g_frame_count = 0;
-const int per_frame = 30;
+// static std::vector<FrameTimeStats> g_frame_stats_buffer;    // 全局缓冲区（存储最近10帧的统计数据）
+// static int g_frame_count = 0;                   // 当前已统计的帧数
+// const int per_frame = 30;
+const int RK3588 = 3;
+const int RK3576 = 2;
+
+// Set the core of the model that needs to be bound
+int get_core_num() {
+  static int core_num = 0;
+  static std::mutex mtx;
+  std::lock_guard<std::mutex> lock(mtx);
+  int temp = core_num % RK3576;
+  core_num++;
+  return temp;
+}
+
 bool CompareBox(const std::array<int, 8>& result1, const std::array<int, 8>& result2)
 {
     if (result1[1] < result2[1]) 
@@ -222,6 +233,118 @@ int init_ppocr_model(const char* model_path, rknn_app_context_t* app_ctx)
     return 0;
 }
 
+int init_ppocr_model(const char* model_path, rknn_app_context_t* app_ctx,rknn_context* ctx_in, bool copy_weight)
+{
+    int ret;
+    int model_len = 0;
+    char* model;
+    rknn_context ctx = 0;
+
+    // Load RKNN Model
+    model_len = read_data_from_file(model_path, &model);
+    if (model == NULL) {
+        printf("load_model fail!\n");
+        return -1;
+    }
+
+    // check copy context
+    if(copy_weight){
+        ret = rknn_dup_context(ctx_in,&ctx);
+        if (ret != RKNN_SUCC) {
+            printf("rknn_dup_context failed! error code = {%d}", ret);
+            return -1;
+        }
+    }else{
+        ret = rknn_init(&ctx,model,model_len,0,nullptr);
+        if (ret != RKNN_SUCC) {
+            printf("rknn_init failed! error code = {%d}", ret);
+            return -1;
+        }
+    }
+    free(model);
+    // set core mask
+    rknn_core_mask core_mask;
+    switch (get_core_num()) {
+        case 0:
+        core_mask = RKNN_NPU_CORE_0;
+        break;
+        case 1:
+        core_mask = RKNN_NPU_CORE_1;
+        break;
+        case 2:
+        core_mask = RKNN_NPU_CORE_2;
+        break;
+    } 
+
+    ret = rknn_set_core_mask(ctx,core_mask);
+    if (ret < 0) {
+        printf("rknn_set_core_mask failed! error code = {%d}", ret);
+        return -1;
+    }
+
+    // Get Model Input Output Number
+    rknn_input_output_num io_num;
+    ret = rknn_query(ctx, RKNN_QUERY_IN_OUT_NUM, &io_num, sizeof(io_num));
+    if (ret != RKNN_SUCC) {
+        printf("rknn_query fail! ret=%d\n", ret);
+        return -1;
+    }
+    printf("model input num: %d, output num: %d\n", io_num.n_input, io_num.n_output);
+
+    // Get Model Input Info
+    printf("input tensors:\n");
+    rknn_tensor_attr input_attrs[io_num.n_input];
+    memset(input_attrs, 0, sizeof(input_attrs));
+    for (int i = 0; i < io_num.n_input; i++) {
+        input_attrs[i].index = i;
+        ret = rknn_query(ctx, RKNN_QUERY_INPUT_ATTR, &(input_attrs[i]), sizeof(rknn_tensor_attr));
+        if (ret != RKNN_SUCC) {
+            printf("rknn_query fail! ret=%d\n", ret);
+            return -1;
+        }
+        dump_tensor_attr(&(input_attrs[i]));
+    }
+
+
+    // Get Model Output Info
+    printf("output tensors:\n");
+    rknn_tensor_attr output_attrs[io_num.n_output];
+    memset(output_attrs, 0, sizeof(output_attrs));
+    for (int i = 0; i < io_num.n_output; i++) {
+        output_attrs[i].index = i;
+        ret = rknn_query(ctx, RKNN_QUERY_OUTPUT_ATTR, &(output_attrs[i]), sizeof(rknn_tensor_attr));
+        if (ret != RKNN_SUCC) {
+            printf("rknn_query fail! ret=%d\n", ret);
+            return -1;
+        }
+        dump_tensor_attr(&(output_attrs[i]));
+    }
+
+    // Set to context
+    app_ctx->rknn_ctx = ctx;
+    app_ctx->io_num = io_num;
+    app_ctx->input_attrs = (rknn_tensor_attr*)malloc(io_num.n_input * sizeof(rknn_tensor_attr));
+    memcpy(app_ctx->input_attrs, input_attrs, io_num.n_input * sizeof(rknn_tensor_attr));
+    app_ctx->output_attrs = (rknn_tensor_attr*)malloc(io_num.n_output * sizeof(rknn_tensor_attr));
+    memcpy(app_ctx->output_attrs, output_attrs, io_num.n_output * sizeof(rknn_tensor_attr));
+
+    if (input_attrs[0].fmt == RKNN_TENSOR_NCHW) {
+        printf("model is NCHW input fmt\n");
+        app_ctx->model_channel = input_attrs[0].dims[1];
+        app_ctx->model_height  = input_attrs[0].dims[2];
+        app_ctx->model_width   = input_attrs[0].dims[3];
+    } else {
+        printf("model is NHWC input fmt\n");
+        app_ctx->model_height  = input_attrs[0].dims[1];
+        app_ctx->model_width   = input_attrs[0].dims[2];
+        app_ctx->model_channel = input_attrs[0].dims[3];
+    }
+    printf("model input height=%d, width=%d, channel=%d\n",
+        app_ctx->model_height, app_ctx->model_width, app_ctx->model_channel);
+
+    return 0;
+}
+
 int release_ppocr_model(rknn_app_context_t* app_ctx)
 {
     if (app_ctx->input_attrs != NULL) {
@@ -240,7 +363,7 @@ int release_ppocr_model(rknn_app_context_t* app_ctx)
 }
 
 
-#include <chrono>  // 包含chrono头文件
+#include <chrono>
 #include <iostream>
 using namespace std::chrono;
 
@@ -441,47 +564,47 @@ out:
     return ret;
 }
 
-void calculate_frame_average() {
-    if (g_frame_stats_buffer.size() != per_frame) {
-        return; // 确保缓冲区有10帧数据
-    }
+// void calculate_frame_average() {
+//     if (g_frame_stats_buffer.size() != per_frame) {
+//         return; // 确保缓冲区有10帧数据
+//     }
 
-    // 累加10帧的各阶段时间
-    long long det_pre_sum = 0, det_infer_sum = 0, det_post_sum = 0;
-    long long rec_pre_sum = 0, rec_infer_sum = 0, rec_post_sum = 0;
-    long long total_sum = 0;
+//     // 累加10帧的各阶段时间
+//     long long det_pre_sum = 0, det_infer_sum = 0, det_post_sum = 0;
+//     long long rec_pre_sum = 0, rec_infer_sum = 0, rec_post_sum = 0;
+//     long long total_sum = 0;
 
-    for (const auto& frame_stats : g_frame_stats_buffer) {
-        det_pre_sum += frame_stats.det_pre;
-        det_infer_sum += frame_stats.det_infer;
-        det_post_sum += frame_stats.det_post;
+//     for (const auto& frame_stats : g_frame_stats_buffer) {
+//         det_pre_sum += frame_stats.det_pre;
+//         det_infer_sum += frame_stats.det_infer;
+//         det_post_sum += frame_stats.det_post;
 
-        rec_pre_sum += frame_stats.rec_pre_total;
-        rec_infer_sum += frame_stats.rec_infer_total;
-        rec_post_sum += frame_stats.rec_post_total;
+//         rec_pre_sum += frame_stats.rec_pre_total;
+//         rec_infer_sum += frame_stats.rec_infer_total;
+//         rec_post_sum += frame_stats.rec_post_total;
 
-        total_sum += frame_stats.total;
-    }
+//         total_sum += frame_stats.total;
+//     }
 
-    // 计算平均值
-    printf("\n====== 30 Frames Average Time ======\n");
-    printf("Detection:\n");
-    printf("  Preprocess:  %.1f ms\n", det_pre_sum / (float)per_frame);
-    printf("  Inference:   %.1f ms\n", det_infer_sum / (float)per_frame);
-    printf("  Postprocess: %.1f ms\n", det_post_sum / (float)per_frame);
+//     // 计算平均值
+//     printf("\n====== 30 Frames Average Time ======\n");
+//     printf("Detection:\n");
+//     printf("  Preprocess:  %.1f ms\n", det_pre_sum / (float)per_frame);
+//     printf("  Inference:   %.1f ms\n", det_infer_sum / (float)per_frame);
+//     printf("  Postprocess: %.1f ms\n", det_post_sum / (float)per_frame);
 
-    printf("Recognition (per frame total):\n");
-    printf("  Preprocess:  %.1f ms\n", rec_pre_sum / (float)per_frame);
-    printf("  Inference:   %.1f ms\n", rec_infer_sum / (float)per_frame);
-    printf("  Postprocess: %.1f ms\n", rec_post_sum / (float)per_frame);
+//     printf("Recognition (per frame total):\n");
+//     printf("  Preprocess:  %.1f ms\n", rec_pre_sum / (float)per_frame);
+//     printf("  Inference:   %.1f ms\n", rec_infer_sum / (float)per_frame);
+//     printf("  Postprocess: %.1f ms\n", rec_post_sum / (float)per_frame);
 
-    printf("Total (per frame): %.1f ms\n", total_sum / (float)per_frame);
-    printf("====================================\n\n");
+//     printf("Total (per frame): %.1f ms\n", total_sum / (float)per_frame);
+//     printf("====================================\n\n");
 
-    // 清空缓冲区，准备下一轮统计
-    g_frame_stats_buffer.clear();
-    g_frame_count = 0;
-}
+//     // 清空缓冲区，准备下一轮统计
+//     g_frame_stats_buffer.clear();
+//     g_frame_count = 0;
+// }
 
 // 系统函数：仅统计总耗时
 int inference_ppocr_system_model(ppocr_system_app_context* sys_app_ctx, image_buffer_t* src_img, ppocr_det_postprocess_params* params, ppocr_text_recog_array_result_t* out_result)
@@ -603,22 +726,22 @@ int inference_ppocr_system_model(ppocr_system_app_context* sys_app_ctx, image_bu
     // printf("  Postprocess: %.1f ms\n", rec_post_total / (float)det_results.count);
 
     // 保存当前帧的统计数据到缓冲区
-    FrameTimeStats current_frame_stats = {
-        .det_pre = det_pre,
-        .det_infer = det_infer,
-        .det_post = det_post,
-        .rec_pre_total = rec_pre_total,
-        .rec_infer_total = rec_infer_total,
-        .rec_post_total = rec_post_total,
-        .total = total_ms
-    };
-    g_frame_stats_buffer.push_back(current_frame_stats);
-    g_frame_count++;
+    // FrameTimeStats current_frame_stats = {
+    //     .det_pre = det_pre,
+    //     .det_infer = det_infer,
+    //     .det_post = det_post,
+    //     .rec_pre_total = rec_pre_total,
+    //     .rec_infer_total = rec_infer_total,
+    //     .rec_post_total = rec_post_total,
+    //     .total = total_ms
+    // };
+    // g_frame_stats_buffer.push_back(current_frame_stats);
+    // g_frame_count++;
 
-    // 每10帧计算一次平均值
-    if (g_frame_count >= per_frame) {
-        calculate_frame_average();
-    }
+    // // 每10帧计算一次平均值
+    // if (g_frame_count >= per_frame) {
+    //     calculate_frame_average();
+    // }
     return ret;
 }
 

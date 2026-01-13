@@ -85,51 +85,6 @@ rebuild_cache:
 rebuild_cache/fast: rebuild_cache
 .PHONY : rebuild_cache/fast
 
-# Special rule for the target list_install_components
-list_install_components:
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Available install components are: \"Unspecified\""
-.PHONY : list_install_components
-
-# Special rule for the target list_install_components
-list_install_components/fast: list_install_components
-.PHONY : list_install_components/fast
-
-# Special rule for the target install
-install: preinstall
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Install the project..."
-	/usr/bin/cmake -P cmake_install.cmake
-.PHONY : install
-
-# Special rule for the target install
-install/fast: preinstall/fast
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Install the project..."
-	/usr/bin/cmake -P cmake_install.cmake
-.PHONY : install/fast
-
-# Special rule for the target install/local
-install/local: preinstall
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Installing only the local directory..."
-	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
-.PHONY : install/local
-
-# Special rule for the target install/local
-install/local/fast: preinstall/fast
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Installing only the local directory..."
-	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
-.PHONY : install/local/fast
-
-# Special rule for the target install/strip
-install/strip: preinstall
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Installing the project stripped..."
-	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
-.PHONY : install/strip
-
-# Special rule for the target install/strip
-install/strip/fast: preinstall/fast
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Installing the project stripped..."
-	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
-.PHONY : install/strip/fast
-
 # The main all target
 all: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/liyujie/projects_lubancat/face_recognition/build/CMakeFiles /home/liyujie/projects_lubancat/face_recognition/build//CMakeFiles/progress.marks
@@ -163,24 +118,24 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named face_recognition
+# Target rules for targets named ocr_detector
 
 # Build rule for target.
-face_recognition: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 face_recognition
-.PHONY : face_recognition
+ocr_detector: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ocr_detector
+.PHONY : ocr_detector
 
 # fast build rule for target.
-face_recognition/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/build
-.PHONY : face_recognition/fast
+ocr_detector/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/build
+.PHONY : ocr_detector/fast
 
 capture/src/camera_capture.o: capture/src/camera_capture.cpp.o
 .PHONY : capture/src/camera_capture.o
 
 # target to build an object file
 capture/src/camera_capture.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/capture/src/camera_capture.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/capture/src/camera_capture.cpp.o
 .PHONY : capture/src/camera_capture.cpp.o
 
 capture/src/camera_capture.i: capture/src/camera_capture.cpp.i
@@ -188,7 +143,7 @@ capture/src/camera_capture.i: capture/src/camera_capture.cpp.i
 
 # target to preprocess a source file
 capture/src/camera_capture.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/capture/src/camera_capture.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/capture/src/camera_capture.cpp.i
 .PHONY : capture/src/camera_capture.cpp.i
 
 capture/src/camera_capture.s: capture/src/camera_capture.cpp.s
@@ -196,15 +151,39 @@ capture/src/camera_capture.s: capture/src/camera_capture.cpp.s
 
 # target to generate assembly for a file
 capture/src/camera_capture.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/capture/src/camera_capture.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/capture/src/camera_capture.cpp.s
 .PHONY : capture/src/camera_capture.cpp.s
+
+capture/src/cv_capture.o: capture/src/cv_capture.cpp.o
+.PHONY : capture/src/cv_capture.o
+
+# target to build an object file
+capture/src/cv_capture.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/capture/src/cv_capture.cpp.o
+.PHONY : capture/src/cv_capture.cpp.o
+
+capture/src/cv_capture.i: capture/src/cv_capture.cpp.i
+.PHONY : capture/src/cv_capture.i
+
+# target to preprocess a source file
+capture/src/cv_capture.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/capture/src/cv_capture.cpp.i
+.PHONY : capture/src/cv_capture.cpp.i
+
+capture/src/cv_capture.s: capture/src/cv_capture.cpp.s
+.PHONY : capture/src/cv_capture.s
+
+# target to generate assembly for a file
+capture/src/cv_capture.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/capture/src/cv_capture.cpp.s
+.PHONY : capture/src/cv_capture.cpp.s
 
 capture/src/file_capture.o: capture/src/file_capture.cpp.o
 .PHONY : capture/src/file_capture.o
 
 # target to build an object file
 capture/src/file_capture.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/capture/src/file_capture.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/capture/src/file_capture.cpp.o
 .PHONY : capture/src/file_capture.cpp.o
 
 capture/src/file_capture.i: capture/src/file_capture.cpp.i
@@ -212,7 +191,7 @@ capture/src/file_capture.i: capture/src/file_capture.cpp.i
 
 # target to preprocess a source file
 capture/src/file_capture.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/capture/src/file_capture.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/capture/src/file_capture.cpp.i
 .PHONY : capture/src/file_capture.cpp.i
 
 capture/src/file_capture.s: capture/src/file_capture.cpp.s
@@ -220,7 +199,7 @@ capture/src/file_capture.s: capture/src/file_capture.cpp.s
 
 # target to generate assembly for a file
 capture/src/file_capture.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/capture/src/file_capture.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/capture/src/file_capture.cpp.s
 .PHONY : capture/src/file_capture.cpp.s
 
 capture/src/v4l2_capture.o: capture/src/v4l2_capture.cpp.o
@@ -228,7 +207,7 @@ capture/src/v4l2_capture.o: capture/src/v4l2_capture.cpp.o
 
 # target to build an object file
 capture/src/v4l2_capture.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/capture/src/v4l2_capture.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/capture/src/v4l2_capture.cpp.o
 .PHONY : capture/src/v4l2_capture.cpp.o
 
 capture/src/v4l2_capture.i: capture/src/v4l2_capture.cpp.i
@@ -236,7 +215,7 @@ capture/src/v4l2_capture.i: capture/src/v4l2_capture.cpp.i
 
 # target to preprocess a source file
 capture/src/v4l2_capture.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/capture/src/v4l2_capture.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/capture/src/v4l2_capture.cpp.i
 .PHONY : capture/src/v4l2_capture.cpp.i
 
 capture/src/v4l2_capture.s: capture/src/v4l2_capture.cpp.s
@@ -244,7 +223,7 @@ capture/src/v4l2_capture.s: capture/src/v4l2_capture.cpp.s
 
 # target to generate assembly for a file
 capture/src/v4l2_capture.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/capture/src/v4l2_capture.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/capture/src/v4l2_capture.cpp.s
 .PHONY : capture/src/v4l2_capture.cpp.s
 
 common/src/face_def.o: common/src/face_def.cpp.o
@@ -252,7 +231,7 @@ common/src/face_def.o: common/src/face_def.cpp.o
 
 # target to build an object file
 common/src/face_def.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/common/src/face_def.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/common/src/face_def.cpp.o
 .PHONY : common/src/face_def.cpp.o
 
 common/src/face_def.i: common/src/face_def.cpp.i
@@ -260,7 +239,7 @@ common/src/face_def.i: common/src/face_def.cpp.i
 
 # target to preprocess a source file
 common/src/face_def.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/common/src/face_def.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/common/src/face_def.cpp.i
 .PHONY : common/src/face_def.cpp.i
 
 common/src/face_def.s: common/src/face_def.cpp.s
@@ -268,15 +247,39 @@ common/src/face_def.s: common/src/face_def.cpp.s
 
 # target to generate assembly for a file
 common/src/face_def.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/common/src/face_def.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/common/src/face_def.cpp.s
 .PHONY : common/src/face_def.cpp.s
+
+common/src/ffmpeg_codec.o: common/src/ffmpeg_codec.cpp.o
+.PHONY : common/src/ffmpeg_codec.o
+
+# target to build an object file
+common/src/ffmpeg_codec.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/common/src/ffmpeg_codec.cpp.o
+.PHONY : common/src/ffmpeg_codec.cpp.o
+
+common/src/ffmpeg_codec.i: common/src/ffmpeg_codec.cpp.i
+.PHONY : common/src/ffmpeg_codec.i
+
+# target to preprocess a source file
+common/src/ffmpeg_codec.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/common/src/ffmpeg_codec.cpp.i
+.PHONY : common/src/ffmpeg_codec.cpp.i
+
+common/src/ffmpeg_codec.s: common/src/ffmpeg_codec.cpp.s
+.PHONY : common/src/ffmpeg_codec.s
+
+# target to generate assembly for a file
+common/src/ffmpeg_codec.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/common/src/ffmpeg_codec.cpp.s
+.PHONY : common/src/ffmpeg_codec.cpp.s
 
 common/src/fps_utils.o: common/src/fps_utils.cpp.o
 .PHONY : common/src/fps_utils.o
 
 # target to build an object file
 common/src/fps_utils.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/common/src/fps_utils.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/common/src/fps_utils.cpp.o
 .PHONY : common/src/fps_utils.cpp.o
 
 common/src/fps_utils.i: common/src/fps_utils.cpp.i
@@ -284,7 +287,7 @@ common/src/fps_utils.i: common/src/fps_utils.cpp.i
 
 # target to preprocess a source file
 common/src/fps_utils.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/common/src/fps_utils.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/common/src/fps_utils.cpp.i
 .PHONY : common/src/fps_utils.cpp.i
 
 common/src/fps_utils.s: common/src/fps_utils.cpp.s
@@ -292,7 +295,7 @@ common/src/fps_utils.s: common/src/fps_utils.cpp.s
 
 # target to generate assembly for a file
 common/src/fps_utils.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/common/src/fps_utils.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/common/src/fps_utils.cpp.s
 .PHONY : common/src/fps_utils.cpp.s
 
 common/src/logger.o: common/src/logger.cpp.o
@@ -300,7 +303,7 @@ common/src/logger.o: common/src/logger.cpp.o
 
 # target to build an object file
 common/src/logger.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/common/src/logger.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/common/src/logger.cpp.o
 .PHONY : common/src/logger.cpp.o
 
 common/src/logger.i: common/src/logger.cpp.i
@@ -308,7 +311,7 @@ common/src/logger.i: common/src/logger.cpp.i
 
 # target to preprocess a source file
 common/src/logger.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/common/src/logger.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/common/src/logger.cpp.i
 .PHONY : common/src/logger.cpp.i
 
 common/src/logger.s: common/src/logger.cpp.s
@@ -316,7 +319,7 @@ common/src/logger.s: common/src/logger.cpp.s
 
 # target to generate assembly for a file
 common/src/logger.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/common/src/logger.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/common/src/logger.cpp.s
 .PHONY : common/src/logger.cpp.s
 
 common/src/zmq_helper.o: common/src/zmq_helper.cpp.o
@@ -324,7 +327,7 @@ common/src/zmq_helper.o: common/src/zmq_helper.cpp.o
 
 # target to build an object file
 common/src/zmq_helper.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/common/src/zmq_helper.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/common/src/zmq_helper.cpp.o
 .PHONY : common/src/zmq_helper.cpp.o
 
 common/src/zmq_helper.i: common/src/zmq_helper.cpp.i
@@ -332,7 +335,7 @@ common/src/zmq_helper.i: common/src/zmq_helper.cpp.i
 
 # target to preprocess a source file
 common/src/zmq_helper.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/common/src/zmq_helper.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/common/src/zmq_helper.cpp.i
 .PHONY : common/src/zmq_helper.cpp.i
 
 common/src/zmq_helper.s: common/src/zmq_helper.cpp.s
@@ -340,15 +343,231 @@ common/src/zmq_helper.s: common/src/zmq_helper.cpp.s
 
 # target to generate assembly for a file
 common/src/zmq_helper.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/common/src/zmq_helper.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/common/src/zmq_helper.cpp.s
 .PHONY : common/src/zmq_helper.cpp.s
+
+dectector/src/clipper.o: dectector/src/clipper.cpp.o
+.PHONY : dectector/src/clipper.o
+
+# target to build an object file
+dectector/src/clipper.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/clipper.cpp.o
+.PHONY : dectector/src/clipper.cpp.o
+
+dectector/src/clipper.i: dectector/src/clipper.cpp.i
+.PHONY : dectector/src/clipper.i
+
+# target to preprocess a source file
+dectector/src/clipper.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/clipper.cpp.i
+.PHONY : dectector/src/clipper.cpp.i
+
+dectector/src/clipper.s: dectector/src/clipper.cpp.s
+.PHONY : dectector/src/clipper.s
+
+# target to generate assembly for a file
+dectector/src/clipper.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/clipper.cpp.s
+.PHONY : dectector/src/clipper.cpp.s
+
+dectector/src/file_utils.o: dectector/src/file_utils.cpp.o
+.PHONY : dectector/src/file_utils.o
+
+# target to build an object file
+dectector/src/file_utils.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/file_utils.cpp.o
+.PHONY : dectector/src/file_utils.cpp.o
+
+dectector/src/file_utils.i: dectector/src/file_utils.cpp.i
+.PHONY : dectector/src/file_utils.i
+
+# target to preprocess a source file
+dectector/src/file_utils.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/file_utils.cpp.i
+.PHONY : dectector/src/file_utils.cpp.i
+
+dectector/src/file_utils.s: dectector/src/file_utils.cpp.s
+.PHONY : dectector/src/file_utils.s
+
+# target to generate assembly for a file
+dectector/src/file_utils.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/file_utils.cpp.s
+.PHONY : dectector/src/file_utils.cpp.s
+
+dectector/src/image_utils.o: dectector/src/image_utils.cpp.o
+.PHONY : dectector/src/image_utils.o
+
+# target to build an object file
+dectector/src/image_utils.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/image_utils.cpp.o
+.PHONY : dectector/src/image_utils.cpp.o
+
+dectector/src/image_utils.i: dectector/src/image_utils.cpp.i
+.PHONY : dectector/src/image_utils.i
+
+# target to preprocess a source file
+dectector/src/image_utils.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/image_utils.cpp.i
+.PHONY : dectector/src/image_utils.cpp.i
+
+dectector/src/image_utils.s: dectector/src/image_utils.cpp.s
+.PHONY : dectector/src/image_utils.s
+
+# target to generate assembly for a file
+dectector/src/image_utils.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/image_utils.cpp.s
+.PHONY : dectector/src/image_utils.cpp.s
+
+dectector/src/ocr_det_model.o: dectector/src/ocr_det_model.cpp.o
+.PHONY : dectector/src/ocr_det_model.o
+
+# target to build an object file
+dectector/src/ocr_det_model.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/ocr_det_model.cpp.o
+.PHONY : dectector/src/ocr_det_model.cpp.o
+
+dectector/src/ocr_det_model.i: dectector/src/ocr_det_model.cpp.i
+.PHONY : dectector/src/ocr_det_model.i
+
+# target to preprocess a source file
+dectector/src/ocr_det_model.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/ocr_det_model.cpp.i
+.PHONY : dectector/src/ocr_det_model.cpp.i
+
+dectector/src/ocr_det_model.s: dectector/src/ocr_det_model.cpp.s
+.PHONY : dectector/src/ocr_det_model.s
+
+# target to generate assembly for a file
+dectector/src/ocr_det_model.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/ocr_det_model.cpp.s
+.PHONY : dectector/src/ocr_det_model.cpp.s
+
+dectector/src/ocr_detector.o: dectector/src/ocr_detector.cpp.o
+.PHONY : dectector/src/ocr_detector.o
+
+# target to build an object file
+dectector/src/ocr_detector.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/ocr_detector.cpp.o
+.PHONY : dectector/src/ocr_detector.cpp.o
+
+dectector/src/ocr_detector.i: dectector/src/ocr_detector.cpp.i
+.PHONY : dectector/src/ocr_detector.i
+
+# target to preprocess a source file
+dectector/src/ocr_detector.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/ocr_detector.cpp.i
+.PHONY : dectector/src/ocr_detector.cpp.i
+
+dectector/src/ocr_detector.s: dectector/src/ocr_detector.cpp.s
+.PHONY : dectector/src/ocr_detector.s
+
+# target to generate assembly for a file
+dectector/src/ocr_detector.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/ocr_detector.cpp.s
+.PHONY : dectector/src/ocr_detector.cpp.s
+
+dectector/src/ocr_rec_model.o: dectector/src/ocr_rec_model.cpp.o
+.PHONY : dectector/src/ocr_rec_model.o
+
+# target to build an object file
+dectector/src/ocr_rec_model.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/ocr_rec_model.cpp.o
+.PHONY : dectector/src/ocr_rec_model.cpp.o
+
+dectector/src/ocr_rec_model.i: dectector/src/ocr_rec_model.cpp.i
+.PHONY : dectector/src/ocr_rec_model.i
+
+# target to preprocess a source file
+dectector/src/ocr_rec_model.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/ocr_rec_model.cpp.i
+.PHONY : dectector/src/ocr_rec_model.cpp.i
+
+dectector/src/ocr_rec_model.s: dectector/src/ocr_rec_model.cpp.s
+.PHONY : dectector/src/ocr_rec_model.s
+
+# target to generate assembly for a file
+dectector/src/ocr_rec_model.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/ocr_rec_model.cpp.s
+.PHONY : dectector/src/ocr_rec_model.cpp.s
+
+dectector/src/postprocess.o: dectector/src/postprocess.cpp.o
+.PHONY : dectector/src/postprocess.o
+
+# target to build an object file
+dectector/src/postprocess.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/postprocess.cpp.o
+.PHONY : dectector/src/postprocess.cpp.o
+
+dectector/src/postprocess.i: dectector/src/postprocess.cpp.i
+.PHONY : dectector/src/postprocess.i
+
+# target to preprocess a source file
+dectector/src/postprocess.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/postprocess.cpp.i
+.PHONY : dectector/src/postprocess.cpp.i
+
+dectector/src/postprocess.s: dectector/src/postprocess.cpp.s
+.PHONY : dectector/src/postprocess.s
+
+# target to generate assembly for a file
+dectector/src/postprocess.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/postprocess.cpp.s
+.PHONY : dectector/src/postprocess.cpp.s
+
+dectector/src/ppocr_system.o: dectector/src/ppocr_system.cpp.o
+.PHONY : dectector/src/ppocr_system.o
+
+# target to build an object file
+dectector/src/ppocr_system.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/ppocr_system.cpp.o
+.PHONY : dectector/src/ppocr_system.cpp.o
+
+dectector/src/ppocr_system.i: dectector/src/ppocr_system.cpp.i
+.PHONY : dectector/src/ppocr_system.i
+
+# target to preprocess a source file
+dectector/src/ppocr_system.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/ppocr_system.cpp.i
+.PHONY : dectector/src/ppocr_system.cpp.i
+
+dectector/src/ppocr_system.s: dectector/src/ppocr_system.cpp.s
+.PHONY : dectector/src/ppocr_system.s
+
+# target to generate assembly for a file
+dectector/src/ppocr_system.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/ppocr_system.cpp.s
+.PHONY : dectector/src/ppocr_system.cpp.s
+
+dectector/src/rknn_pool.o: dectector/src/rknn_pool.cpp.o
+.PHONY : dectector/src/rknn_pool.o
+
+# target to build an object file
+dectector/src/rknn_pool.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/rknn_pool.cpp.o
+.PHONY : dectector/src/rknn_pool.cpp.o
+
+dectector/src/rknn_pool.i: dectector/src/rknn_pool.cpp.i
+.PHONY : dectector/src/rknn_pool.i
+
+# target to preprocess a source file
+dectector/src/rknn_pool.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/rknn_pool.cpp.i
+.PHONY : dectector/src/rknn_pool.cpp.i
+
+dectector/src/rknn_pool.s: dectector/src/rknn_pool.cpp.s
+.PHONY : dectector/src/rknn_pool.s
+
+# target to generate assembly for a file
+dectector/src/rknn_pool.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/dectector/src/rknn_pool.cpp.s
+.PHONY : dectector/src/rknn_pool.cpp.s
 
 main.o: main.cpp.o
 .PHONY : main.o
 
 # target to build an object file
 main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/main.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/main.cpp.o
 .PHONY : main.cpp.o
 
 main.i: main.cpp.i
@@ -356,7 +575,7 @@ main.i: main.cpp.i
 
 # target to preprocess a source file
 main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/main.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/main.cpp.i
 .PHONY : main.cpp.i
 
 main.s: main.cpp.s
@@ -364,7 +583,7 @@ main.s: main.cpp.s
 
 # target to generate assembly for a file
 main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/main.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/main.cpp.s
 .PHONY : main.cpp.s
 
 server/src/capture_controller.o: server/src/capture_controller.cpp.o
@@ -372,7 +591,7 @@ server/src/capture_controller.o: server/src/capture_controller.cpp.o
 
 # target to build an object file
 server/src/capture_controller.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/server/src/capture_controller.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/server/src/capture_controller.cpp.o
 .PHONY : server/src/capture_controller.cpp.o
 
 server/src/capture_controller.i: server/src/capture_controller.cpp.i
@@ -380,7 +599,7 @@ server/src/capture_controller.i: server/src/capture_controller.cpp.i
 
 # target to preprocess a source file
 server/src/capture_controller.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/server/src/capture_controller.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/server/src/capture_controller.cpp.i
 .PHONY : server/src/capture_controller.cpp.i
 
 server/src/capture_controller.s: server/src/capture_controller.cpp.s
@@ -388,15 +607,63 @@ server/src/capture_controller.s: server/src/capture_controller.cpp.s
 
 # target to generate assembly for a file
 server/src/capture_controller.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/server/src/capture_controller.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/server/src/capture_controller.cpp.s
 .PHONY : server/src/capture_controller.cpp.s
+
+server/src/detect_thread.o: server/src/detect_thread.cpp.o
+.PHONY : server/src/detect_thread.o
+
+# target to build an object file
+server/src/detect_thread.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/server/src/detect_thread.cpp.o
+.PHONY : server/src/detect_thread.cpp.o
+
+server/src/detect_thread.i: server/src/detect_thread.cpp.i
+.PHONY : server/src/detect_thread.i
+
+# target to preprocess a source file
+server/src/detect_thread.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/server/src/detect_thread.cpp.i
+.PHONY : server/src/detect_thread.cpp.i
+
+server/src/detect_thread.s: server/src/detect_thread.cpp.s
+.PHONY : server/src/detect_thread.s
+
+# target to generate assembly for a file
+server/src/detect_thread.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/server/src/detect_thread.cpp.s
+.PHONY : server/src/detect_thread.cpp.s
+
+server/src/encode_thread.o: server/src/encode_thread.cpp.o
+.PHONY : server/src/encode_thread.o
+
+# target to build an object file
+server/src/encode_thread.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/server/src/encode_thread.cpp.o
+.PHONY : server/src/encode_thread.cpp.o
+
+server/src/encode_thread.i: server/src/encode_thread.cpp.i
+.PHONY : server/src/encode_thread.i
+
+# target to preprocess a source file
+server/src/encode_thread.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/server/src/encode_thread.cpp.i
+.PHONY : server/src/encode_thread.cpp.i
+
+server/src/encode_thread.s: server/src/encode_thread.cpp.s
+.PHONY : server/src/encode_thread.s
+
+# target to generate assembly for a file
+server/src/encode_thread.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/server/src/encode_thread.cpp.s
+.PHONY : server/src/encode_thread.cpp.s
 
 server/src/face_detector.o: server/src/face_detector.cpp.o
 .PHONY : server/src/face_detector.o
 
 # target to build an object file
 server/src/face_detector.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/server/src/face_detector.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/server/src/face_detector.cpp.o
 .PHONY : server/src/face_detector.cpp.o
 
 server/src/face_detector.i: server/src/face_detector.cpp.i
@@ -404,7 +671,7 @@ server/src/face_detector.i: server/src/face_detector.cpp.i
 
 # target to preprocess a source file
 server/src/face_detector.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/server/src/face_detector.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/server/src/face_detector.cpp.i
 .PHONY : server/src/face_detector.cpp.i
 
 server/src/face_detector.s: server/src/face_detector.cpp.s
@@ -412,7 +679,7 @@ server/src/face_detector.s: server/src/face_detector.cpp.s
 
 # target to generate assembly for a file
 server/src/face_detector.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/server/src/face_detector.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/server/src/face_detector.cpp.s
 .PHONY : server/src/face_detector.cpp.s
 
 server/src/server_controller.o: server/src/server_controller.cpp.o
@@ -420,7 +687,7 @@ server/src/server_controller.o: server/src/server_controller.cpp.o
 
 # target to build an object file
 server/src/server_controller.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/server/src/server_controller.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/server/src/server_controller.cpp.o
 .PHONY : server/src/server_controller.cpp.o
 
 server/src/server_controller.i: server/src/server_controller.cpp.i
@@ -428,7 +695,7 @@ server/src/server_controller.i: server/src/server_controller.cpp.i
 
 # target to preprocess a source file
 server/src/server_controller.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/server/src/server_controller.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/server/src/server_controller.cpp.i
 .PHONY : server/src/server_controller.cpp.i
 
 server/src/server_controller.s: server/src/server_controller.cpp.s
@@ -436,7 +703,7 @@ server/src/server_controller.s: server/src/server_controller.cpp.s
 
 # target to generate assembly for a file
 server/src/server_controller.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/face_recognition.dir/build.make CMakeFiles/face_recognition.dir/server/src/server_controller.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ocr_detector.dir/build.make CMakeFiles/ocr_detector.dir/server/src/server_controller.cpp.s
 .PHONY : server/src/server_controller.cpp.s
 
 # Help Target
@@ -446,15 +713,14 @@ help:
 	@echo "... clean"
 	@echo "... depend"
 	@echo "... edit_cache"
-	@echo "... install"
-	@echo "... install/local"
-	@echo "... install/strip"
-	@echo "... list_install_components"
 	@echo "... rebuild_cache"
-	@echo "... face_recognition"
+	@echo "... ocr_detector"
 	@echo "... capture/src/camera_capture.o"
 	@echo "... capture/src/camera_capture.i"
 	@echo "... capture/src/camera_capture.s"
+	@echo "... capture/src/cv_capture.o"
+	@echo "... capture/src/cv_capture.i"
+	@echo "... capture/src/cv_capture.s"
 	@echo "... capture/src/file_capture.o"
 	@echo "... capture/src/file_capture.i"
 	@echo "... capture/src/file_capture.s"
@@ -464,6 +730,9 @@ help:
 	@echo "... common/src/face_def.o"
 	@echo "... common/src/face_def.i"
 	@echo "... common/src/face_def.s"
+	@echo "... common/src/ffmpeg_codec.o"
+	@echo "... common/src/ffmpeg_codec.i"
+	@echo "... common/src/ffmpeg_codec.s"
 	@echo "... common/src/fps_utils.o"
 	@echo "... common/src/fps_utils.i"
 	@echo "... common/src/fps_utils.s"
@@ -473,12 +742,45 @@ help:
 	@echo "... common/src/zmq_helper.o"
 	@echo "... common/src/zmq_helper.i"
 	@echo "... common/src/zmq_helper.s"
+	@echo "... dectector/src/clipper.o"
+	@echo "... dectector/src/clipper.i"
+	@echo "... dectector/src/clipper.s"
+	@echo "... dectector/src/file_utils.o"
+	@echo "... dectector/src/file_utils.i"
+	@echo "... dectector/src/file_utils.s"
+	@echo "... dectector/src/image_utils.o"
+	@echo "... dectector/src/image_utils.i"
+	@echo "... dectector/src/image_utils.s"
+	@echo "... dectector/src/ocr_det_model.o"
+	@echo "... dectector/src/ocr_det_model.i"
+	@echo "... dectector/src/ocr_det_model.s"
+	@echo "... dectector/src/ocr_detector.o"
+	@echo "... dectector/src/ocr_detector.i"
+	@echo "... dectector/src/ocr_detector.s"
+	@echo "... dectector/src/ocr_rec_model.o"
+	@echo "... dectector/src/ocr_rec_model.i"
+	@echo "... dectector/src/ocr_rec_model.s"
+	@echo "... dectector/src/postprocess.o"
+	@echo "... dectector/src/postprocess.i"
+	@echo "... dectector/src/postprocess.s"
+	@echo "... dectector/src/ppocr_system.o"
+	@echo "... dectector/src/ppocr_system.i"
+	@echo "... dectector/src/ppocr_system.s"
+	@echo "... dectector/src/rknn_pool.o"
+	@echo "... dectector/src/rknn_pool.i"
+	@echo "... dectector/src/rknn_pool.s"
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"
 	@echo "... server/src/capture_controller.o"
 	@echo "... server/src/capture_controller.i"
 	@echo "... server/src/capture_controller.s"
+	@echo "... server/src/detect_thread.o"
+	@echo "... server/src/detect_thread.i"
+	@echo "... server/src/detect_thread.s"
+	@echo "... server/src/encode_thread.o"
+	@echo "... server/src/encode_thread.i"
+	@echo "... server/src/encode_thread.s"
 	@echo "... server/src/face_detector.o"
 	@echo "... server/src/face_detector.i"
 	@echo "... server/src/face_detector.s"

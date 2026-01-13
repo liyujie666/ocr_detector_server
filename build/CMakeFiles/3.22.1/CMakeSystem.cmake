@@ -3,7 +3,7 @@ set(CMAKE_HOST_SYSTEM_NAME "Linux")
 set(CMAKE_HOST_SYSTEM_VERSION "4.4.0-19041-Microsoft")
 set(CMAKE_HOST_SYSTEM_PROCESSOR "x86_64")
 
-include("/home/liyujie/opencv/toolchain.cmake")
+include("/home/liyujie/3rdparty/toolchain.cmake")
 
 set(CMAKE_SYSTEM "Linux-1")
 set(CMAKE_SYSTEM_NAME "Linux")

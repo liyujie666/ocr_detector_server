@@ -1,7 +1,3 @@
-/home/liyujie/projects_lubancat/face_recognition/build/CMakeFiles/face_recognition.dir
+/home/liyujie/projects_lubancat/face_recognition/build/CMakeFiles/ocr_detector.dir
 /home/liyujie/projects_lubancat/face_recognition/build/CMakeFiles/edit_cache.dir
 /home/liyujie/projects_lubancat/face_recognition/build/CMakeFiles/rebuild_cache.dir
-/home/liyujie/projects_lubancat/face_recognition/build/CMakeFiles/list_install_components.dir
-/home/liyujie/projects_lubancat/face_recognition/build/CMakeFiles/install.dir
-/home/liyujie/projects_lubancat/face_recognition/build/CMakeFiles/install/local.dir
-/home/liyujie/projects_lubancat/face_recognition/build/CMakeFiles/install/strip.dir

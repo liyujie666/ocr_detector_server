@@ -79,7 +79,7 @@ bool CaptureController::init(){
     m_capture->setFps(m_fps);
     LOG_DEBUG("采集设备初始化成功");
     // 初始化OCR检测线程
-    if(!m_detect_thread->init(m_ocr_bgr_queue,m_dectec_result)) return false;
+    //if(!m_detect_thread->init(m_ocr_bgr_queue,m_dectec_result)) return false;
 
     return true;
 }
@@ -93,7 +93,7 @@ bool CaptureController::start(){
     // 开启采集线程
     m_capture->start();
     // 开启OCR检测线程
-    m_detect_thread->start();
+    //m_detect_thread->start();
     // 开启编码线程
     m_encode_thread->start();
     // 开启发送线程

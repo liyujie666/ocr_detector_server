@@ -10,7 +10,7 @@ EncodeThread::EncodeThread():m_is_running(false),
 {
     m_ffmpeg_encoder = std::make_unique<FFmpegCodec>();
     // temp
-    m_ocr_detector = std::make_unique<OcrDetector>(DET_MODEL_PATH,REC_MODEL_PATH);
+    m_ocr_detector = std::make_unique<OcrDetector>(DET_MODEL_PATH,REC_MODEL_PATH,3);
 }
 EncodeThread::~EncodeThread(){
     stop();
@@ -99,7 +99,14 @@ void EncodeThread::stop(){
         m_encode_thread.join();
     }
 
-    m_ffmpeg_encoder->releaseEncoder();
+   if(m_ffmpeg_encoder){
+        m_ffmpeg_encoder->releaseEncoder();
+   }
+
+    if(m_ocr_detector){
+        m_ocr_detector->release();
+    }
+
     if(m_pkt_queue) {
         m_pkt_queue->stop();
         m_pkt_queue->clear();

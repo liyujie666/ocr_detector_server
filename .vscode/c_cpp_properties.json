@@ -10,22 +10,23 @@
             "includePath": [
                 "${workspaceFolder}/**",
                 "/home/liyujie/lubancat/qt_install/qt-everywhere-src-5.15.17/ext/include",
-                "/home/liyujie/lubancat/qt_install/qt-everywhere-src-5.15.17/ext/include/QtCore",
                 "/home/liyujie/projects_lubancat/face_recognition/common/include",
                 "/home/liyujie/projects_lubancat/face_recognition/server/include",
                 "/home/liyujie/projects_lubancat/face_recognition/capture/include",
                 "/home/liyujie/projects_lubancat/face_recognition/dectector/include",
-                "/home/liyujie/lubancat/opencv_install/include",
-                "/home/liyujie/lubancat/zmq_install/include",
-                "/home/liyujie/lubancat/ffmpeg_install/include",
                 "/home/liyujie/lubancat/sysroot/usr/include",
-                "/home/liyujie/lubancat/stb_image/include",
-                "/home/liyujie/lubancat/jpeg_turbo/include",
-                "/home/liyujie/lubancat/librga/include",
                 "/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu",
-                "/home/liyujie/lubancat/arm_python_3.10.12/include/python3.10",
-                "/home/liyujie/lubancat/arm_python_3.10.12/include/numpy",
-                "/home/liyujie/lubancat/rknn_sdk/include"
+                "/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include",
+                "/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include",
+                "/home/liyujie/3rdparty/aarch64/qt/5.15.17/include",
+                "/home/liyujie/3rdparty/aarch64/python/3.10.12/include/python3.10",
+                "/home/liyujie/3rdparty/aarch64/python/3.10.12/include/numpy",
+                "/home/liyujie/3rdparty/aarch64/zmq/include",
+                "/home/liyujie/3rdparty/aarch64/jpeg/include",
+                "/home/liyujie/3rdparty/aarch64/stb_image/include",
+                "/home/liyujie/3rdparty/aarch64/rknn/include",
+                "/home/liyujie/3rdparty/aarch64/rga/include"
+
             ],
             "defines": [],
             "compilerArgs": []

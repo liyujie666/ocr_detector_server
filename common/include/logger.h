@@ -1,8 +1,10 @@
+// logger.h
 #pragma once
 #include <cstdio>
 #include <cstdarg>
 #include <mutex>
 #include <cstring>
+#include <ctime>
 
 // 日志等级
 enum class LogLevel { DEBUG = 0, INFO, WARN, ERROR, FATAL };
@@ -18,6 +20,18 @@ public:
         }
     }
 
+    // 设置是否打印时间戳
+    static void setPrintTime(bool print) {
+        std::lock_guard<std::mutex> lk(mtx_);
+        printTime_ = print;
+    }
+
+    // 设置是否打印函数位置（类名、函数名、行号）
+    static void setPrintLocation(bool print) {
+        std::lock_guard<std::mutex> lk(mtx_);
+        printLocation_ = print;
+    }
+
     // 核心打印函数
     static void log(LogLevel level,
                     const char* cls,
@@ -27,17 +41,42 @@ public:
         std::lock_guard<std::mutex> lk(mtx_);
 
         const char* levelStr[] = { "DEBUG", "INFO ", "WARN ", "ERROR", "FATAL" };
+        char prefix[256] = {0};  // 用于构建前缀
+        int prefixLen = 0;
 
         // 时间戳
-        time_t     now = time(nullptr);
-        struct tm  tmbuf{};
-        localtime_r(&now, &tmbuf);
-        char timeStr[32];
-        std::strftime(timeStr, sizeof(timeStr), "%m-%d %H:%M:%S", &tmbuf);
+        char timeStr[32] = {0};
+        if (printTime_) {
+            time_t now = time(nullptr);
+            struct tm tmbuf{};
+            localtime_r(&now, &tmbuf);
+            std::strftime(timeStr, sizeof(timeStr), "%m-%d %H:%M:%S", &tmbuf);
+        }
 
-        // 前缀：时间 + 等级 + 类名 + 函数 + 行号
-        std::printf("[%s][%s][%s::%s:%d] ", timeStr, levelStr[static_cast<int>(level)], cls, func, line);
-        if (fp_) std::fprintf(fp_, "[%s][%s][%s::%s:%d] ", timeStr, levelStr[static_cast<int>(level)], cls, func, line);
+        // 构建前缀：根据配置拼接各部分
+        if (printTime_) {
+            prefixLen += std::snprintf(prefix + prefixLen, sizeof(prefix) - prefixLen,
+                                     "[%s]", timeStr);
+        }
+
+        // 始终打印日志等级
+        prefixLen += std::snprintf(prefix + prefixLen, sizeof(prefix) - prefixLen,
+                                 "[%s]", levelStr[static_cast<int>(level)]);
+
+        // 函数位置信息
+        if (printLocation_) {
+            prefixLen += std::snprintf(prefix + prefixLen, sizeof(prefix) - prefixLen,
+                                     "[%s::%s:%d]", cls, func, line);
+        }
+
+        // 前缀末尾添加空格分隔
+        if (prefixLen > 0) {
+            prefixLen += std::snprintf(prefix + prefixLen, sizeof(prefix) - prefixLen, " ");
+        }
+
+        // 打印前缀
+        std::printf("%s", prefix);
+        if (fp_) std::fprintf(fp_, "%s", prefix);
 
         // 可变参数正文
         va_list args;
@@ -46,6 +85,7 @@ public:
         if (fp_) std::vfprintf(fp_, fmt, args);
         va_end(args);
 
+        // 换行并刷新
         std::putchar('\n');
         if (fp_) std::putc('\n', fp_);
         std::fflush(stdout);
@@ -58,8 +98,10 @@ public:
     }
 
 private:
-    static FILE*    fp_;
+    static FILE* fp_;
     static std::mutex mtx_;
+    static bool printTime_;       // 控制是否打印时间戳
+    static bool printLocation_;   // 控制是否打印函数位置信息
 };
 
 #define LOG_DEBUG(...)  Logger::log(LogLevel::DEBUG, __FUNCTION__, __func__, __LINE__, __VA_ARGS__)

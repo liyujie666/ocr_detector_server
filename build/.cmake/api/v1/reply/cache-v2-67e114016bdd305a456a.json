@@ -707,7 +707,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "face_recognition"
+			"value" : "ocr_detector"
 		},
 		{
 			"name" : "CMAKE_RANLIB",
@@ -971,7 +971,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "/home/liyujie/opencv/toolchain.cmake"
+			"value" : "/home/liyujie/3rdparty/toolchain.cmake"
 		},
 		{
 			"name" : "CMAKE_UNAME",
@@ -1002,31 +1002,7 @@
 			"value" : "FALSE"
 		},
 		{
-			"name" : "FIND_PACKAGE_MESSAGE_DETAILS_OpenCV",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Details about finding OpenCV"
-				}
-			],
-			"type" : "INTERNAL",
-			"value" : "[/home/liyujie/lubancat/opencv_install][cfound components: core imgproc highgui ][v3.4.5()]"
-		},
-		{
-			"name" : "Qt5Core_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "The directory containing a CMake configuration file for Qt5Core."
-				}
-			],
-			"type" : "PATH",
-			"value" : "/home/liyujie/lubancat/qt_install/qt-everywhere-src-5.15.17/ext/lib/cmake/Qt5Core"
-		},
-		{
-			"name" : "face_recognition_BINARY_DIR",
+			"name" : "ocr_detector_BINARY_DIR",
 			"properties" : 
 			[
 				{
@@ -1038,7 +1014,7 @@
 			"value" : "/home/liyujie/projects_lubancat/face_recognition/build"
 		},
 		{
-			"name" : "face_recognition_IS_TOP_LEVEL",
+			"name" : "ocr_detector_IS_TOP_LEVEL",
 			"properties" : 
 			[
 				{
@@ -1050,7 +1026,7 @@
 			"value" : "ON"
 		},
 		{
-			"name" : "face_recognition_SOURCE_DIR",
+			"name" : "ocr_detector_SOURCE_DIR",
 			"properties" : 
 			[
 				{

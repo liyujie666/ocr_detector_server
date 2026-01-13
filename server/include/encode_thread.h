@@ -55,7 +55,7 @@ private:
 
     // 检测编码串行（temp）
     std::unique_ptr<OcrDetector> m_ocr_detector;
-    const std::string DET_MODEL_PATH = "/root/MyProjects/model/ppocrv4_det.rknn";
-    const std::string REC_MODEL_PATH = "/root/MyProjects/model/ppocrv4_rec.rknn";
+    const std::string DET_MODEL_PATH = "/home/cat/projects/ocr_detector/model/ppocrv4_det.rknn";
+    const std::string REC_MODEL_PATH = "/home/cat/projects/ocr_detector/model/ppocrv4_rec.rknn";
     std::shared_ptr<AsyncQueue<RecognitionResult>> m_dectec_result;
 };
