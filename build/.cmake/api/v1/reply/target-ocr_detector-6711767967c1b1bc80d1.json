@@ -115,7 +115,7 @@
 				},
 				{
 					"backtrace" : 10,
-					"fragment" : "-I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu"
+					"fragment" : "-isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu"
 				},
 				{
 					"backtrace" : 11,

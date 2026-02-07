@@ -46,7 +46,7 @@ build cmake_object_order_depends_target_ocr_detector: phony || CMakeFiles/ocr_de
 
 build CMakeFiles/ocr_detector.dir/capture/src/camera_capture.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/capture/src/camera_capture.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/capture/src/camera_capture.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/capture/src
@@ -55,7 +55,7 @@ build CMakeFiles/ocr_detector.dir/capture/src/camera_capture.cpp.o: CXX_COMPILER
 
 build CMakeFiles/ocr_detector.dir/capture/src/cv_capture.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/capture/src/cv_capture.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/capture/src/cv_capture.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/capture/src
@@ -64,7 +64,7 @@ build CMakeFiles/ocr_detector.dir/capture/src/cv_capture.cpp.o: CXX_COMPILER__oc
 
 build CMakeFiles/ocr_detector.dir/capture/src/file_capture.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/capture/src/file_capture.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/capture/src/file_capture.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/capture/src
@@ -73,7 +73,7 @@ build CMakeFiles/ocr_detector.dir/capture/src/file_capture.cpp.o: CXX_COMPILER__
 
 build CMakeFiles/ocr_detector.dir/capture/src/v4l2_capture.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/capture/src/v4l2_capture.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/capture/src/v4l2_capture.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/capture/src
@@ -82,7 +82,7 @@ build CMakeFiles/ocr_detector.dir/capture/src/v4l2_capture.cpp.o: CXX_COMPILER__
 
 build CMakeFiles/ocr_detector.dir/common/src/face_def.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/common/src/face_def.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/common/src/face_def.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/common/src
@@ -91,7 +91,7 @@ build CMakeFiles/ocr_detector.dir/common/src/face_def.cpp.o: CXX_COMPILER__ocr_d
 
 build CMakeFiles/ocr_detector.dir/common/src/ffmpeg_codec.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/common/src/ffmpeg_codec.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/common/src/ffmpeg_codec.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/common/src
@@ -100,7 +100,7 @@ build CMakeFiles/ocr_detector.dir/common/src/ffmpeg_codec.cpp.o: CXX_COMPILER__o
 
 build CMakeFiles/ocr_detector.dir/common/src/fps_utils.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/common/src/fps_utils.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/common/src/fps_utils.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/common/src
@@ -109,7 +109,7 @@ build CMakeFiles/ocr_detector.dir/common/src/fps_utils.cpp.o: CXX_COMPILER__ocr_
 
 build CMakeFiles/ocr_detector.dir/common/src/logger.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/common/src/logger.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/common/src/logger.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/common/src
@@ -118,7 +118,7 @@ build CMakeFiles/ocr_detector.dir/common/src/logger.cpp.o: CXX_COMPILER__ocr_det
 
 build CMakeFiles/ocr_detector.dir/common/src/zmq_helper.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/common/src/zmq_helper.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/common/src/zmq_helper.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/common/src
@@ -127,7 +127,7 @@ build CMakeFiles/ocr_detector.dir/common/src/zmq_helper.cpp.o: CXX_COMPILER__ocr
 
 build CMakeFiles/ocr_detector.dir/dectector/src/clipper.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/dectector/src/clipper.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/dectector/src/clipper.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/dectector/src
@@ -136,7 +136,7 @@ build CMakeFiles/ocr_detector.dir/dectector/src/clipper.cpp.o: CXX_COMPILER__ocr
 
 build CMakeFiles/ocr_detector.dir/dectector/src/file_utils.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/dectector/src/file_utils.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/dectector/src/file_utils.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/dectector/src
@@ -145,7 +145,7 @@ build CMakeFiles/ocr_detector.dir/dectector/src/file_utils.cpp.o: CXX_COMPILER__
 
 build CMakeFiles/ocr_detector.dir/dectector/src/image_utils.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/dectector/src/image_utils.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/dectector/src/image_utils.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/dectector/src
@@ -154,7 +154,7 @@ build CMakeFiles/ocr_detector.dir/dectector/src/image_utils.cpp.o: CXX_COMPILER_
 
 build CMakeFiles/ocr_detector.dir/dectector/src/ocr_det_model.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/dectector/src/ocr_det_model.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/dectector/src/ocr_det_model.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/dectector/src
@@ -163,7 +163,7 @@ build CMakeFiles/ocr_detector.dir/dectector/src/ocr_det_model.cpp.o: CXX_COMPILE
 
 build CMakeFiles/ocr_detector.dir/dectector/src/ocr_detector.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/dectector/src/ocr_detector.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/dectector/src/ocr_detector.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/dectector/src
@@ -172,7 +172,7 @@ build CMakeFiles/ocr_detector.dir/dectector/src/ocr_detector.cpp.o: CXX_COMPILER
 
 build CMakeFiles/ocr_detector.dir/dectector/src/ocr_rec_model.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/dectector/src/ocr_rec_model.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/dectector/src/ocr_rec_model.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/dectector/src
@@ -181,7 +181,7 @@ build CMakeFiles/ocr_detector.dir/dectector/src/ocr_rec_model.cpp.o: CXX_COMPILE
 
 build CMakeFiles/ocr_detector.dir/dectector/src/postprocess.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/dectector/src/postprocess.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/dectector/src/postprocess.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/dectector/src
@@ -190,7 +190,7 @@ build CMakeFiles/ocr_detector.dir/dectector/src/postprocess.cpp.o: CXX_COMPILER_
 
 build CMakeFiles/ocr_detector.dir/dectector/src/ppocr_system.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/dectector/src/ppocr_system.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/dectector/src/ppocr_system.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/dectector/src
@@ -199,7 +199,7 @@ build CMakeFiles/ocr_detector.dir/dectector/src/ppocr_system.cpp.o: CXX_COMPILER
 
 build CMakeFiles/ocr_detector.dir/dectector/src/rknn_pool.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/dectector/src/rknn_pool.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/dectector/src/rknn_pool.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/dectector/src
@@ -208,7 +208,7 @@ build CMakeFiles/ocr_detector.dir/dectector/src/rknn_pool.cpp.o: CXX_COMPILER__o
 
 build CMakeFiles/ocr_detector.dir/main.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/main.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/main.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir
@@ -217,7 +217,7 @@ build CMakeFiles/ocr_detector.dir/main.cpp.o: CXX_COMPILER__ocr_detector_ /home/
 
 build CMakeFiles/ocr_detector.dir/server/src/capture_controller.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/server/src/capture_controller.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/server/src/capture_controller.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/server/src
@@ -226,7 +226,7 @@ build CMakeFiles/ocr_detector.dir/server/src/capture_controller.cpp.o: CXX_COMPI
 
 build CMakeFiles/ocr_detector.dir/server/src/detect_thread.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/server/src/detect_thread.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/server/src/detect_thread.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/server/src
@@ -235,7 +235,7 @@ build CMakeFiles/ocr_detector.dir/server/src/detect_thread.cpp.o: CXX_COMPILER__
 
 build CMakeFiles/ocr_detector.dir/server/src/encode_thread.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/server/src/encode_thread.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/server/src/encode_thread.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/server/src
@@ -244,7 +244,7 @@ build CMakeFiles/ocr_detector.dir/server/src/encode_thread.cpp.o: CXX_COMPILER__
 
 build CMakeFiles/ocr_detector.dir/server/src/face_detector.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/server/src/face_detector.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/server/src/face_detector.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/server/src
@@ -253,7 +253,7 @@ build CMakeFiles/ocr_detector.dir/server/src/face_detector.cpp.o: CXX_COMPILER__
 
 build CMakeFiles/ocr_detector.dir/server/src/server_controller.cpp.o: CXX_COMPILER__ocr_detector_ /home/liyujie/projects_lubancat/face_recognition/server/src/server_controller.cpp || cmake_object_order_depends_target_ocr_detector
   DEP_FILE = CMakeFiles/ocr_detector.dir/server/src/server_controller.cpp.o.d
-  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -I/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
+  FLAGS = -march=armv8-a+fp+simd -march=armv8-a+fp+simd -I/home/liyujie/lubancat/sysroot/usr/include -isystem/home/liyujie/lubancat/sysroot/usr/include/aarch64-linux-gnu -fexceptions -frtti -std=gnu++14
   INCLUDES = -I/home/liyujie/3rdparty/aarch64/opencv/3.4.5/include -I/home/liyujie/3rdparty/aarch64/ffmpeg/4.4.1/include -I/home/liyujie/3rdparty/aarch64/qt/5.15.17/include -I/home/liyujie/3rdparty/aarch64/zmq/include -I/home/liyujie/3rdparty/aarch64/rknn/include -I/home/liyujie/3rdparty/aarch64/rga/include -I/home/liyujie/3rdparty/aarch64/jpeg/include -I/home/liyujie/3rdparty/aarch64/stb_image/include -I/home/liyujie/projects_lubancat/face_recognition/include -I/home/liyujie/projects_lubancat/face_recognition/common/include -I/home/liyujie/projects_lubancat/face_recognition/server/include -I/home/liyujie/projects_lubancat/face_recognition/capture/include -I/home/liyujie/projects_lubancat/face_recognition/dectector/include
   OBJECT_DIR = CMakeFiles/ocr_detector.dir
   OBJECT_FILE_DIR = CMakeFiles/ocr_detector.dir/server/src
